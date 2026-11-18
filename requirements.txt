@@ -1,0 +1,2 @@
+# Only needed to rebuild data; running experiments uses Python standard library.
+pyarrow==23.0.1

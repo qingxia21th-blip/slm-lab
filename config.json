@@ -1,0 +1,8 @@
+{
+  "dataset_revision": "617524a00b307ff6f9933702f724131fe12ca7ce",
+  "subjects": ["college_programming", "computer_architecture", "college_chemistry", "logic", "business_administration", "college_economics", "chinese_language_and_literature", "high_school_history", "education_science", "clinical_medicine"],
+  "questions_per_subject": 20,
+  "seed": 42,
+  "vote_seeds": [42, 43, 44],
+  "generation": {"max_new_tokens": 256, "do_sample": false, "temperature": 0.7, "top_p": 0.9, "top_k": 50, "repetition_penalty": 1.0}
+}

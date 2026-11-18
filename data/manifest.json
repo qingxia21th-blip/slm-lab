@@ -1,0 +1,106 @@
+{
+  "dataset": "ceval/ceval-exam",
+  "revision": "617524a00b307ff6f9933702f724131fe12ca7ce",
+  "license": "CC-BY-NC-SA-4.0",
+  "seed": 42,
+  "subjects": [
+    "college_programming",
+    "computer_architecture",
+    "college_chemistry",
+    "logic",
+    "business_administration",
+    "college_economics",
+    "chinese_language_and_literature",
+    "high_school_history",
+    "education_science",
+    "clinical_medicine"
+  ],
+  "questions_per_subject": 20,
+  "files": {
+    "eval.jsonl": "cabdc89ebee44db59173975cd37545440439f6dc8e06f293e2f1546669906c24",
+    "examples.jsonl": "fe93f13217435d88d3a54cb7949f42fb28219fe3270045c8ee836a77ab7fb0c5",
+    "smoke.jsonl": "1460c5c3ee2b61e6170ef9f3d115f46b8cce500f67024d18ad5b800d31a26d49"
+  },
+  "sources": [
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/college_programming/val-00000-of-00001.parquet",
+      "sha256": "23705408d1e4733ce877217c64a5e6ba21b0a8f65347ff64f1f6c7654b446377"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/college_programming/dev-00000-of-00001.parquet",
+      "sha256": "3aad496c70e72aa524ebce66648332dde3049ecf18d93a4e8c1b0a6c9cb1fb27"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/computer_architecture/val-00000-of-00001.parquet",
+      "sha256": "c1c5fab4950b04a91e1f9e0f024eae1f414e33dc47a4c02ec52650d1d319ae06"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/computer_architecture/dev-00000-of-00001.parquet",
+      "sha256": "788f847cadd9db2c82f698ae456fa73a96b9e46186cfcfe18533b0de8f0066e8"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/college_chemistry/val-00000-of-00001.parquet",
+      "sha256": "7da3751d4784480a07b91bd9433440f109b04951884449a0fc4ab8b7a7f378d7"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/college_chemistry/dev-00000-of-00001.parquet",
+      "sha256": "4b6a5f00256257258eca5e253ac3ea95dc9d558735f47120099ed441ea4f20d0"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/logic/val-00000-of-00001.parquet",
+      "sha256": "e6729770934549cd4d038a6c7ae9a1448728237a262e30db87225c775aaddd05"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/logic/dev-00000-of-00001.parquet",
+      "sha256": "4bcad55d78cf043dd89047a82c611c12c8162cba60db9b529314cd332a1434c9"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/business_administration/val-00000-of-00001.parquet",
+      "sha256": "b897dc81b061d1468900b9b38f9d697e291bda5d7f5b33d5de2db12e59afc4bc"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/business_administration/dev-00000-of-00001.parquet",
+      "sha256": "7aec080858e7149aeface031d47c2cb5ea5eca4f43b222803930f7ac60ef5c7f"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/college_economics/val-00000-of-00001.parquet",
+      "sha256": "de20bf0e060430f0f1c98e0e0040735abeb2fbaaacd3f2d54a7b137ebf244079"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/college_economics/dev-00000-of-00001.parquet",
+      "sha256": "ab842afe0b7f7915dbc80da11debe51aefcc18cd65840b6c59c09eb502409bda"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/chinese_language_and_literature/val-00000-of-00001.parquet",
+      "sha256": "50f20440e7a7893303db46c7eb0ec3612e3ea85d0cf841cfbdd5e9898f861c9c"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/chinese_language_and_literature/dev-00000-of-00001.parquet",
+      "sha256": "2ace6a34b59039921df5b420eb27b61818f124d1204dcde0663522b1a16d07b5"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/high_school_history/val-00000-of-00001.parquet",
+      "sha256": "67691bf762376036c778b70963fae896cf72289efefa4d6d450e9366981a8aec"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/high_school_history/dev-00000-of-00001.parquet",
+      "sha256": "926f1601358349b9c715adfc84cf81f1c528ab1106c74d031cd18ff40d390408"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/education_science/val-00000-of-00001.parquet",
+      "sha256": "6f3a48fc3b60c03e44b2f32b1fdb214967e5112de3ba3631c9e3df24d1e77fe6"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/education_science/dev-00000-of-00001.parquet",
+      "sha256": "1907cdc9405b013e4e9d59bd27fbd888b0e37267ac25c66befeec17d0a050554"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/clinical_medicine/val-00000-of-00001.parquet",
+      "sha256": "c8d691d83dc21f5e4de2356dcbef544dec7196c43af164e4d2b497c4eae15bb6"
+    },
+    {
+      "url": "https://huggingface.co/datasets/ceval/ceval-exam/resolve/617524a00b307ff6f9933702f724131fe12ca7ce/clinical_medicine/dev-00000-of-00001.parquet",
+      "sha256": "aef59d638d0dbacead75c42a579f9522e0a89d03caf734950a5c2c0938b4945f"
+    }
+  ]
+}
