@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent
 
 
 def write_jsonl(path, rows):
-    path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8')
+    path.write_text(''.join(json.dumps(r, ensure_ascii=False) + '\n' for r in rows), encoding='utf-8', newline='\n')
 
 
 def normalize(row, subject, split):
@@ -60,7 +60,7 @@ def main():
                 'license': 'CC-BY-NC-SA-4.0', 'seed': config['seed'],
                 'subjects': config['subjects'], 'questions_per_subject': config['questions_per_subject'],
                 'files': files, 'sources': sources}
-    (data / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8')
+    (data / 'manifest.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2), encoding='utf-8', newline='\n')
     print(f'Ready: {len(evaluation)} evaluation questions, {len(examples)} examples, 5 smoke questions.')
 
 
