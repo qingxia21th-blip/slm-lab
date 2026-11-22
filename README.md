@@ -18,6 +18,8 @@ python run.py --method baseline --dataset smoke --owner A
 
 ## 2. 正式实验命令
 
+正式 200 题共同基线已完成，准确率为 **43.5%（87/200）**。组员可使用[共同基线结果](reports/baseline-eval-200/README.md)进行对照。
+
 先在 smoke 数据上联调，再安排各负责人串行运行正式实验。下面默认使用同一份 200 题，独立 run-id 不能重复：
 
 ```powershell
