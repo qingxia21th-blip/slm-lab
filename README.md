@@ -4,15 +4,27 @@
 
 ## 1. 快速开始
 
-组员安装 Python 3.10 或更新版本，克隆或解压整个项目。在项目根目录打开 PowerShell：
+组员安装 Python 3.10 或更新版本，克隆或解压整个项目，在项目根目录打开终端。先用[远程健康检查](https://supply-mainland-dancing-cooperative.trycloudflare.com/health)确认返回 `"status":"ready"`，再在同一个终端配置地址和密钥、运行联调题。
+
+**Windows PowerShell**
 
 ```powershell
-$env:CEVAL_API_URL = '负责人提供的当前接口地址'
+$env:CEVAL_API_URL = 'https://supply-mainland-dancing-cooperative.trycloudflare.com'
 $env:CEVAL_API_KEY = '负责人私下提供的密钥'
 python run.py --method baseline --dataset smoke --owner A
 ```
 
+**macOS 终端**
+
+```bash
+export CEVAL_API_URL='https://supply-mainland-dancing-cooperative.trycloudflare.com'
+export CEVAL_API_KEY='负责人私下提供的密钥'
+python3 run.py --method baseline --dataset smoke --owner A
+```
+
 运行实验只使用 Python 标准库，不需要安装模型、PyTorch 或其他依赖。实际题目已经存放在 `data/`；仅重建数据时需要 `python -m pip install -r requirements.txt`，然后运行 `python prepare_data.py`。
+
+若健康检查出现域名无法解析或接口不可用，请让负责人确认隧道状态。收到新地址后，在终端重新设置 `CEVAL_API_URL`。
 
 负责人可使用本机的 `model\.venv\Scripts\python.exe` 替代命令里的 `python`，地址设为 `http://127.0.0.1:8000`。密钥从 `model/.api_key` 私下分发，禁止提交 Git。远程入口为临时地址，重建后以负责人提供的新地址为准。
 
