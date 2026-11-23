@@ -1,10 +1,26 @@
 {
-  "client.py": [
-    "00885b662018e8265f9366b5956a8351febdb255807c337ef7f71be0e073eb77",
-    "7ab41afc03a714fe6baebb1ba12a884da1695c9688280ff4d69503fe31e837c0"
-  ],
-  "run.py": [
-    "6b0cb0438f267b8a8d28d438fb548487f1c00dbf50e915aab1010d643083ae9e",
-    "881529641adafedc4f8b76928afd8dad411dbeee61e64f88a8d2f3969c8813c9"
-  ]
+  "source_sha256": {
+    "client.py": {
+      "previous": [
+        "00885b662018e8265f9366b5956a8351febdb255807c337ef7f71be0e073eb77",
+        "7ab41afc03a714fe6baebb1ba12a884da1695c9688280ff4d69503fe31e837c0"
+      ],
+      "current": "8149148afd9e99ae650904039e7d177e6e245cf9beeb3e349fc9df693855f73c"
+    },
+    "run.py": {
+      "previous": [
+        "6b0cb0438f267b8a8d28d438fb548487f1c00dbf50e915aab1010d643083ae9e",
+        "881529641adafedc4f8b76928afd8dad411dbeee61e64f88a8d2f3969c8813c9"
+      ],
+      "current": "1f1e72b4f915bbf25a751dff425afce2931ecd9dd920987b3ad927fcd57005f1"
+    },
+    "evaluate.py": {
+      "previous": ["19e634af7a36f28baa76b249760e2dce1e4dfec7cfd81cb00fb01d5ff85de7cd"],
+      "current": "ae354b770b79d477f978bfc49faa17df2184369bb4edad3a4c01112616ec314d"
+    }
+  },
+  "server_code_sha256": {
+    "previous": ["48cf6b30c580841b85b8db5ac4a40f4813657ebe26def417311f4131599ae061"],
+    "current": "60fe7bbf0943955579f00ba22bbc47644ab6906d26b514801162ae3934f86e43"
+  }
 }

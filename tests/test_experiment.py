@@ -1,6 +1,7 @@
 import json
 import os
 from pathlib import Path
+import shutil
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -29,14 +30,34 @@ class ExperimentTests(unittest.TestCase):
 
     def test_old_checkpoint_accepts_only_the_reviewed_update(self):
         root = run.ROOT
-        current = {name: run.sha(root / name) for name in ('client.py', 'run.py', 'methods/vote.py')}
+        allowed = json.loads((root / 'resume_compatibility.json').read_text(encoding='utf-8'))
+        sources = allowed['source_sha256']
+        current = {name: run.sha(root / name) for name in (*sources, 'methods/vote.py')}
         saved = dict(current, **{
             'client.py': '00885b662018e8265f9366b5956a8351febdb255807c337ef7f71be0e073eb77',
             'run.py': '6b0cb0438f267b8a8d28d438fb548487f1c00dbf50e915aab1010d643083ae9e',
+            'evaluate.py': '19e634af7a36f28baa76b249760e2dce1e4dfec7cfd81cb00fb01d5ff85de7cd',
         })
-        self.assertTrue(run.resume_sources_match(saved, current))
-        self.assertFalse(run.resume_sources_match(dict(saved, **{'methods/vote.py': 'changed'}), current))
-        self.assertFalse(run.resume_sources_match(saved, dict(current, **{'client.py': 'unreviewed'})))
+        self.assertTrue(run.resume_sources_match(saved, current, sources))
+        self.assertFalse(run.resume_sources_match(dict(saved, **{'methods/vote.py': 'changed'}), current, sources))
+        self.assertFalse(run.resume_sources_match(saved, dict(current, **{'client.py': 'unreviewed'}), sources))
+        server = allowed['server_code_sha256']
+        previous_model = {'model': 'Qwen', 'code_sha256': server['previous'][0]}
+        current_model = dict(previous_model, code_sha256=run.sha(root / 'model/server.py'))
+        self.assertTrue(run.model_versions_match(previous_model, current_model, server))
+        self.assertFalse(run.model_versions_match(previous_model, dict(current_model, model='different'), server))
+
+    def test_lost_response_retries_the_same_request_and_marks_missing_time(self):
+        from io import BytesIO
+        with (patch.dict(os.environ, {'CEVAL_API_KEY': 'test-key', 'CEVAL_API_URL': 'http://127.0.0.1:8000'}),
+              patch('client.urllib.request.urlopen', side_effect=[TimeoutError(), BytesIO(b'{"replayed":true}')]) as send,
+              patch('client.time.sleep')):
+            record = client.generate([], {'generation': {}}, run_id='vote', sample_id='test', call_id='call-3', seed=44)
+        first, second = (call.args[0] for call in send.call_args_list)
+        self.assertEqual(first.data, second.data)
+        self.assertTrue(second.full_url.endswith('/generate/reliable'))
+        self.assertIsNone(record['response']['client_elapsed_seconds'])
+        self.assertIn('recovery_elapsed_seconds', record['response'])
 
     def test_parser_does_not_pick_options_from_reasoning(self):
         for text, expected in [('A', 'A'), ('分析 A 和 B\n答案：C', 'C'), ('答案: D', 'D'),
@@ -76,6 +97,7 @@ class ExperimentTests(unittest.TestCase):
     def test_resume_reuses_successful_first_round(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
+            shutil.copyfile(run.ROOT / 'resume_compatibility.json', root / 'resume_compatibility.json')
             (root / 'data').mkdir()
             question = {'id': 's/val/1', 'subject': 's', 'question': '题干', 'options': dict(zip('ABCD', '甲乙丙丁')), 'answer': 'B'}
             (root / 'data/eval.jsonl').write_text(json.dumps(question) + '\n', encoding='utf-8')

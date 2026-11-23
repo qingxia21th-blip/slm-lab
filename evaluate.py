@@ -23,6 +23,11 @@ def read_jsonl(path):
     return [json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip()]
 
 
+def measured_seconds(calls, key):
+    values = [c[key] for c in calls if c.get(key) is not None]
+    return sum(values) if values or not calls else None
+
+
 def metrics(rows):
     count = len(rows)
     calls = [call['response'] for row in rows for call in row['calls']]
@@ -38,8 +43,11 @@ def metrics(rows):
             'output_tokens': sum(c['output_tokens'] for c in calls),
             'output_characters': sum(c.get('output_characters', len(c['raw_text'])) for c in calls),
             'inference_seconds': sum(c['inference_seconds'] for c in calls),
-            'queue_seconds': sum(c['queue_wait_seconds'] for c in calls),
-            'client_seconds': sum(c['client_elapsed_seconds'] for c in calls),
+            'queue_seconds': measured_seconds(calls, 'queue_wait_seconds'),
+            'client_seconds': measured_seconds(calls, 'client_elapsed_seconds'),
+            'client_timing_missing_calls': sum(c.get('client_elapsed_seconds') is None for c in calls),
+            'recovered_calls': sum(bool(c.get('replayed')) for c in calls),
+            'recovery_seconds': sum(c.get('recovery_elapsed_seconds', 0) for c in calls),
             'per_subject': subjects}
 
 
@@ -60,10 +68,12 @@ def summarize(directory):
         result['single_sample_control'] = metrics(first)
     # 成功但尚未完成整题的调用也保留在账本中，避免遗漏中断时的实际成本。
     journal = read_jsonl(directory / 'calls.jsonl')
+    responses = [c['response'] for c in journal]
     result['successful_calls_including_partial_questions'] = len(journal)
     result['successful_call_cost_including_partial_questions'] = {
-        key: sum(c['response'][key] for c in journal)
-        for key in ('input_tokens', 'output_tokens', 'inference_seconds', 'queue_wait_seconds', 'client_elapsed_seconds')}
+        key: sum(c[key] for c in responses) for key in ('input_tokens', 'output_tokens', 'inference_seconds')}
+    result['successful_call_cost_including_partial_questions'].update({
+        key: measured_seconds(responses, key) for key in ('queue_wait_seconds', 'client_elapsed_seconds')})
     result['request_error_count'] = len(read_jsonl(directory / 'errors.jsonl'))
     result['cost_requires_server_log_review'] = result['request_error_count'] > 0
     result['mean_inference_seconds_per_question'] = result['inference_seconds'] / len(rows) if rows else None
@@ -80,7 +90,8 @@ def main():
     summaries = [summarize(p.parent) for p in sorted(args.results.glob('*/run.json'))]
     fields = ['run_id', 'owner', 'stage', 'method', 'shots', 'dataset', 'complete', 'count', 'accuracy', 'format_valid_rate',
               'truncated_question_rate', 'model_calls', 'input_tokens', 'output_tokens',
-              'inference_seconds', 'queue_seconds', 'client_seconds']
+              'inference_seconds', 'queue_seconds', 'client_seconds', 'client_timing_missing_calls',
+              'recovered_calls', 'recovery_seconds']
     args.results.mkdir(exist_ok=True, parents=True)
     with (args.results / 'comparison.csv').open('w', encoding='utf-8-sig', newline='') as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, extrasaction='ignore')

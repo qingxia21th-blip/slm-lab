@@ -13,6 +13,7 @@
 - 远程接口文档：`https://<当前远程域名>/docs`，点击 **Authorize** 后填入 API Key。
 - 远程健康检查：`https://<当前远程域名>/health`，无需密钥，返回 `ready` 表示连通。
 - 实验接口：`POST /generate`，推荐用于课程实验。
+- 项目脚本使用 `POST /generate/reliable` 恢复断线结果。相同调用编号和参数可以取回已记录的回答。调用编号相同但参数有变化时返回 HTTP 409。
 - 兼容聊天接口：`POST /v1/chat/completions`；客户端 base URL 为 `https://<当前远程域名>/v1`。
 - 模型列表：`GET /v1/models`；实际环境信息：`GET /info`。
 - 本机仍可使用 `http://127.0.0.1:8000`。

@@ -26,6 +26,7 @@ MODEL_ID = 'Qwen2.5-1.5B-Instruct'
 CONFIG = json.loads((ROOT / 'server_config.json').read_text(encoding='utf-8'))
 LOG = logging.getLogger('qwen-api')
 security = HTTPBearer(auto_error=False)
+COMPATIBILITY = Path(__file__).resolve().parent.parent / 'resume_compatibility.json'
 
 
 class Message(BaseModel):
@@ -182,6 +183,42 @@ def append_log(record):
         stream.write(json.dumps(record, ensure_ascii=False) + '\n')
 
 
+def generation_key(request):
+    return request['run_id'], request['sample_id'], request['call_id']
+
+
+def load_completed():
+    completed = {}
+    for path in sorted((ROOT / 'logs').glob('requests-*.jsonl')):
+        with path.open(encoding='utf-8') as stream:
+            for line in stream:
+                try:
+                    record = json.loads(line)
+                    if record.get('response', {}).get('status') == 'ok':
+                        completed.setdefault(generation_key(record['request']), record)
+                except (json.JSONDecodeError, KeyError):
+                    LOG.warning('Skipping incomplete request record in %s', path.name)
+    return completed
+
+
+def replay_result(request):
+    cached = app.state.completed.get(generation_key(request))
+    if cached is None:
+        return None
+    if cached['request'] != request:
+        raise HTTPException(409, 'Call ID already used with different inputs. Use the original inputs or a new run ID.')
+    result = cached['response']
+    current = app.state.engine.info
+    saved = result.get('model_version', {})
+    if saved != current:
+        old_code = saved.get('code_sha256')
+        updated = dict(saved, code_sha256=current.get('code_sha256'))
+        if not (updated == current and current.get('code_sha256') == app.state.server_compatibility.get('current')
+                and old_code in app.state.server_compatibility.get('previous', [])):
+            raise HTTPException(409, 'Call was completed by a different model version. Use a new run ID.')
+    return dict(result, replayed=True)
+
+
 @asynccontextmanager
 async def lifespan(app):
     key_path = ROOT / '.api_key'
@@ -191,6 +228,8 @@ async def lifespan(app):
     app.state.engine = Engine()
     app.state.lock = asyncio.Lock()
     app.state.pending = 0
+    app.state.completed = await asyncio.to_thread(load_completed)
+    app.state.server_compatibility = json.loads(COMPATIBILITY.read_text(encoding='utf-8'))['server_code_sha256']
     await asyncio.to_thread(app.state.engine.load)
     yield
 
@@ -203,19 +242,28 @@ def authorize(credentials: HTTPAuthorizationCredentials | None = Depends(securit
         raise HTTPException(status_code=401, detail='A valid Bearer API key is required.', headers={'WWW-Authenticate': 'Bearer'})
 
 
-async def execute(request: GenerateRequest):
+async def execute(request: GenerateRequest, *, replay=False):
+    payload = request.model_dump()
+    if replay:
+        cached = replay_result(payload)
+        if cached is not None:
+            return cached
     if app.state.pending >= CONFIG['max_pending_requests']:
         raise HTTPException(429, 'Queue is full. Retry later without changing experiment parameters.')
     app.state.pending += 1
     queued_at = time.perf_counter()
     acquired = False
-    record = {'timestamp_utc': datetime.now(timezone.utc).isoformat(), 'request': request.model_dump()}
+    record = {'timestamp_utc': datetime.now(timezone.utc).isoformat(), 'request': payload}
     try:
         try:
             await asyncio.wait_for(app.state.lock.acquire(), timeout=CONFIG['queue_timeout_seconds'])
         except TimeoutError:
             raise HTTPException(503, 'Queue timeout; inference did not run.')
         acquired = True
+        if replay:
+            cached = replay_result(payload)
+            if cached is not None:
+                return cached
         queue_wait = time.perf_counter() - queued_at
         task = asyncio.create_task(asyncio.to_thread(app.state.engine.generate, request))
         try:
@@ -224,13 +272,17 @@ async def execute(request: GenerateRequest):
             # Cancellation must not release the GPU lock while its thread is still generating.
             result, prompt = await task
             result['client_cancelled'] = True
+            result['queue_wait_seconds'] = round(queue_wait, 6)
+            result['total_server_seconds'] = round(time.perf_counter() - queued_at, 6)
             record.update(prompt=prompt, response=result)
             append_log(record)
+            app.state.completed.setdefault(generation_key(payload), record)
             raise
         result['queue_wait_seconds'] = round(queue_wait, 6)
         result['total_server_seconds'] = round(time.perf_counter() - queued_at, 6)
         record.update(prompt=prompt, response=result)
         append_log(record)
+        app.state.completed.setdefault(generation_key(payload), record)
         return result
     except ValueError as exc:
         record['error'] = {'status': 422, 'message': str(exc)}
@@ -271,6 +323,11 @@ def models():
 @app.post('/generate', dependencies=[Depends(authorize)])
 async def generate(request: GenerateRequest):
     return await execute(request)
+
+
+@app.post('/generate/reliable', dependencies=[Depends(authorize)])
+async def generate_reliable(request: GenerateRequest):
+    return await execute(request, replay=True)
 
 
 @app.post('/v1/chat/completions', dependencies=[Depends(authorize)])

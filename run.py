@@ -48,15 +48,25 @@ def check_data():
             raise ValueError(f'数据校验失败：{name}')
 
 
-def resume_sources_match(saved, current):
+def resume_sources_match(saved, current, allowed):
     if saved == current:
         return True
     if not isinstance(saved, dict) or saved.keys() != current.keys():
         return False
-    # 只兼容经过核对的超时更新，其他源码的哈希必须匹配。
-    allowed = json.loads((ROOT / 'resume_compatibility.json').read_text(encoding='utf-8'))
-    return all(saved[path] == digest or allowed.get(path) == [saved[path], digest]
+    return all(saved[path] == digest or compatible_hash(saved[path], digest, allowed.get(path, {}))
                for path, digest in current.items())
+
+
+def compatible_hash(saved, current, allowed):
+    return current == allowed.get('current') and saved in allowed.get('previous', [])
+
+
+def model_versions_match(saved, current, allowed):
+    if saved == current:
+        return True
+    return (isinstance(saved, dict)
+            and compatible_hash(saved.get('code_sha256'), current.get('code_sha256'), allowed)
+            and dict(saved, code_sha256=current.get('code_sha256')) == current)
 
 
 def execute(args):
@@ -68,6 +78,8 @@ def execute(args):
     if args.limit:
         questions = questions[:args.limit]
     model_info = client.request('/info')
+    compatibility = json.loads((ROOT / 'resume_compatibility.json').read_text(encoding='utf-8'))
+    server_compatibility = compatibility['server_code_sha256']
     sources = sorted(ROOT.glob('*.py')) + sorted((ROOT / 'methods').glob('*.py'))
     signature = {'method': args.method, 'shots': config['shots'], 'dataset': args.dataset,
                  'sample_ids': [q['id'] for q in questions], 'config': config,
@@ -78,8 +90,9 @@ def execute(args):
         if directory.parent != (ROOT / 'results').resolve():
             raise ValueError('--resume 必须指向本项目 results 下的运行目录。')
         meta = json.loads((directory / 'run.json').read_text(encoding='utf-8'))
-        if (any(meta.get(k) != v for k, v in signature.items() if k != 'source_sha256')
-                or not resume_sources_match(meta.get('source_sha256'), signature['source_sha256'])):
+        if (any(meta.get(k) != v for k, v in signature.items() if k not in ('source_sha256', 'model'))
+                or not resume_sources_match(meta.get('source_sha256'), signature['source_sha256'], compatibility['source_sha256'])
+                or not model_versions_match(meta.get('model'), model_info, server_compatibility)):
             raise ValueError('配置、数据、代码或模型发生变化，不能续跑；请新建运行。')
     else:
         run_id = args.run_id or datetime.now().strftime('%Y%m%d-%H%M%S-%f') + '-' + args.method
@@ -111,7 +124,7 @@ def execute(args):
             else:
                 record = client.generate(messages, config, run_id=run_id, sample_id=question['id'],
                                          call_id=call_id, seed=seed, do_sample=do_sample)
-                if record['response']['model_version'] != model_info:
+                if not model_versions_match(record['response']['model_version'], model_info, server_compatibility):
                     raise ValueError('运行中模型服务版本改变。')
                 append_jsonl(directory / 'calls.jsonl', record)
                 journal.append(record)

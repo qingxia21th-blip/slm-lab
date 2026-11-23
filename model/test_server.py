@@ -1,4 +1,5 @@
 import asyncio
+from concurrent.futures import ThreadPoolExecutor
 import json
 import threading
 import time
@@ -20,7 +21,8 @@ def client(monkeypatch, tmp_path):
     def fake_generate(self, request):
         return {'raw_text': 'A', 'call_id': request.call_id, 'input_tokens': 12,
                 'output_tokens': 1, 'finish_reason': 'stop',
-                'do_sample': request.generation_config.do_sample, 'seed': request.seed}, 'rendered prompt'
+                'do_sample': request.generation_config.do_sample, 'seed': request.seed,
+                'status': 'ok', 'model_version': self.info}, 'rendered prompt'
     monkeypatch.setattr(server.Engine, 'load', fake_load)
     monkeypatch.setattr(server.Engine, 'generate', fake_generate)
     with TestClient(server.app) as c:
@@ -35,6 +37,7 @@ def payload():
 def test_authentication_and_public_health(client):
     assert client.get('/health').status_code == 200
     assert client.post('/generate', json=payload()).status_code == 401
+    assert client.post('/generate/reliable', json=payload()).status_code == 401
     assert client.get('/info', headers={'Authorization': 'Bearer wrong'}).status_code == 401
 
 def test_extra_gold_and_invalid_budget_are_rejected(client):
@@ -50,6 +53,23 @@ def test_generate_records_prompt_and_raw_response(client):
     assert record['prompt'] == 'rendered prompt'
     assert record['response']['raw_text'] == 'A'
     assert KEY not in json.dumps(record)
+
+def test_concurrent_repeats_use_only_one_inference(client):
+    request = dict(payload(), run_id='test', sample_id='question', call_id='call-1')
+
+    def send():
+        return client.post('/generate/reliable', headers=headers(), json=request)
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        first = pool.submit(send)
+        second = pool.submit(send)
+        replies = [first.result(), second.result()]
+    assert all(reply.status_code == 200 for reply in replies)
+    assert sum(bool(reply.json().get('replayed')) for reply in replies) == 1
+    records = next((server.ROOT / 'logs').glob('*.jsonl')).read_text().splitlines()
+    assert len(records) == 1
+    assert client.post('/generate/reliable', headers=headers(), json=dict(request, seed=43)).status_code == 409
+
 
 def test_openai_mapping_and_unsupported_options(client):
     response = client.post('/v1/chat/completions', headers=headers(), json={**payload(), 'temperature': 0.8, 'seed': 17})
@@ -78,6 +98,7 @@ def test_cancelled_request_keeps_gpu_serialized(monkeypatch, tmp_path):
         server.app.state.engine = SimpleNamespace(generate=fake_generate, device='cpu')
         server.app.state.lock = asyncio.Lock()
         server.app.state.pending = 0
+        server.app.state.completed = {}
         request = server.GenerateRequest(**payload())
         first = asyncio.create_task(server.execute(request))
         await asyncio.to_thread(started.wait, 2)
