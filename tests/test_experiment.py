@@ -1,16 +1,43 @@
 import json
+import os
 from pathlib import Path
 import tempfile
 import unittest
 from unittest.mock import patch
 from types import SimpleNamespace
+from urllib.error import URLError
 
+import client
 from evaluate import metrics, parse_answer, read_jsonl
 from methods import baseline, fewshot, prompt, selfcheck, vote
 import run
 
 
 class ExperimentTests(unittest.TestCase):
+    def test_client_reports_shorter_timeouts(self):
+        cases = [
+            ('/info', None, 15, URLError(TimeoutError())),
+            ('/generate', {'messages': []}, 60, TimeoutError()),
+        ]
+        with patch.dict(os.environ, {'CEVAL_API_KEY': 'test-key', 'CEVAL_API_URL': 'http://127.0.0.1:8000'}):
+            for path, body, seconds, error in cases:
+                with self.subTest(path=path), patch('client.urllib.request.urlopen', side_effect=error) as send:
+                    with self.assertRaisesRegex(TimeoutError, str(seconds)):
+                        client.request(path, body)
+                    self.assertEqual(send.call_args.kwargs['timeout'], seconds)
+                    send.assert_called_once()
+
+    def test_old_checkpoint_accepts_only_the_reviewed_update(self):
+        root = run.ROOT
+        current = {name: run.sha(root / name) for name in ('client.py', 'run.py', 'methods/vote.py')}
+        saved = dict(current, **{
+            'client.py': '00885b662018e8265f9366b5956a8351febdb255807c337ef7f71be0e073eb77',
+            'run.py': '6b0cb0438f267b8a8d28d438fb548487f1c00dbf50e915aab1010d643083ae9e',
+        })
+        self.assertTrue(run.resume_sources_match(saved, current))
+        self.assertFalse(run.resume_sources_match(dict(saved, **{'methods/vote.py': 'changed'}), current))
+        self.assertFalse(run.resume_sources_match(saved, dict(current, **{'client.py': 'unreviewed'})))
+
     def test_parser_does_not_pick_options_from_reasoning(self):
         for text, expected in [('A', 'A'), ('分析 A 和 B\n答案：C', 'C'), ('答案: D', 'D'),
                                ('A 或 B', None), ('答案：A/B', None), ('选项 A 是错的', None), ('', None)]:
