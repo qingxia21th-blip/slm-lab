@@ -4,12 +4,12 @@
 
 ## 1. 快速开始
 
-组员安装 Python 3.10 或更新版本，克隆或解压整个项目，在项目根目录打开终端。先用[远程健康检查](https://supply-mainland-dancing-cooperative.trycloudflare.com/health)确认返回 `"status":"ready"`，再在同一个终端配置地址和密钥、运行联调题。
+组员安装 Python 3.10 或更新版本，克隆或解压整个项目，在项目根目录打开终端。先用[远程健康检查](https://telecharger-archived-hosting-indices.trycloudflare.com/health)确认返回 `"status":"ready"`，再在同一个终端配置地址和密钥、运行联调题。
 
 **Windows PowerShell**
 
 ```powershell
-$env:CEVAL_API_URL = 'https://supply-mainland-dancing-cooperative.trycloudflare.com'
+$env:CEVAL_API_URL = 'https://telecharger-archived-hosting-indices.trycloudflare.com'
 $env:CEVAL_API_KEY = '负责人私下提供的密钥'
 python run.py --method baseline --dataset smoke --owner A
 ```
@@ -17,7 +17,7 @@ python run.py --method baseline --dataset smoke --owner A
 **macOS 终端**
 
 ```bash
-export CEVAL_API_URL='https://supply-mainland-dancing-cooperative.trycloudflare.com'
+export CEVAL_API_URL='https://telecharger-archived-hosting-indices.trycloudflare.com'
 export CEVAL_API_KEY='负责人私下提供的密钥'
 python3 run.py --method baseline --dataset smoke --owner A
 ```
