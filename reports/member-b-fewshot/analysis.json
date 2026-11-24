@@ -1,0 +1,268 @@
+{
+  "created_at_utc": "2026-11-24T13:37:36.390923+00:00",
+  "checks": "200 IDs/gold/parser/data hashes/model compatibility/prompts/calls verified",
+  "runs": [
+    "baseline-eval-200",
+    "B-fewshot1-eval200-20261124",
+    "B-fewshot3-eval200-20261124"
+  ],
+  "summaries": [
+    {
+      "count": 200,
+      "correct": 87,
+      "accuracy": 0.435,
+      "format_valid_rate": 0.715,
+      "truncated_question_rate": 0.01,
+      "model_calls": 200,
+      "input_tokens": 27564,
+      "output_tokens": 1851,
+      "output_characters": 2337,
+      "inference_seconds": 116.915659,
+      "queue_seconds": 0.017202,
+      "client_seconds": 120.537338,
+      "per_subject": {
+        "business_administration": {
+          "count": 20,
+          "accuracy": 0.5
+        },
+        "chinese_language_and_literature": {
+          "count": 20,
+          "accuracy": 0.5
+        },
+        "clinical_medicine": {
+          "count": 20,
+          "accuracy": 0.4
+        },
+        "college_chemistry": {
+          "count": 20,
+          "accuracy": 0.25
+        },
+        "college_economics": {
+          "count": 20,
+          "accuracy": 0.4
+        },
+        "college_programming": {
+          "count": 20,
+          "accuracy": 0.45
+        },
+        "computer_architecture": {
+          "count": 20,
+          "accuracy": 0.4
+        },
+        "education_science": {
+          "count": 20,
+          "accuracy": 0.7
+        },
+        "high_school_history": {
+          "count": 20,
+          "accuracy": 0.45
+        },
+        "logic": {
+          "count": 20,
+          "accuracy": 0.3
+        }
+      },
+      "run_id": "baseline-eval-200",
+      "method": "baseline",
+      "shots": 0,
+      "owner": "group",
+      "stage": "experiment",
+      "dataset": "eval",
+      "expected_count": 200,
+      "complete": true,
+      "successful_calls_including_partial_questions": 200,
+      "successful_call_cost_including_partial_questions": {
+        "input_tokens": 27564,
+        "output_tokens": 1851,
+        "inference_seconds": 116.915659,
+        "queue_wait_seconds": 0.017202,
+        "client_elapsed_seconds": 120.537338
+      },
+      "request_error_count": 0,
+      "cost_requires_server_log_review": false,
+      "mean_inference_seconds_per_question": 0.584578295
+    },
+    {
+      "count": 200,
+      "correct": 117,
+      "accuracy": 0.585,
+      "format_valid_rate": 0.995,
+      "truncated_question_rate": 0.0,
+      "model_calls": 200,
+      "input_tokens": 56124,
+      "output_tokens": 1045,
+      "output_characters": 1195,
+      "inference_seconds": 63.380271,
+      "queue_seconds": 0.020341,
+      "client_seconds": 244.316708,
+      "client_timing_missing_calls": 0,
+      "recovered_calls": 0,
+      "recovery_seconds": 0,
+      "per_subject": {
+        "business_administration": {
+          "count": 20,
+          "accuracy": 0.65
+        },
+        "chinese_language_and_literature": {
+          "count": 20,
+          "accuracy": 0.4
+        },
+        "clinical_medicine": {
+          "count": 20,
+          "accuracy": 0.6
+        },
+        "college_chemistry": {
+          "count": 20,
+          "accuracy": 0.35
+        },
+        "college_economics": {
+          "count": 20,
+          "accuracy": 0.5
+        },
+        "college_programming": {
+          "count": 20,
+          "accuracy": 0.8
+        },
+        "computer_architecture": {
+          "count": 20,
+          "accuracy": 0.55
+        },
+        "education_science": {
+          "count": 20,
+          "accuracy": 0.65
+        },
+        "high_school_history": {
+          "count": 20,
+          "accuracy": 0.75
+        },
+        "logic": {
+          "count": 20,
+          "accuracy": 0.6
+        }
+      },
+      "run_id": "B-fewshot1-eval200-20261124",
+      "method": "fewshot",
+      "shots": 1,
+      "owner": "B",
+      "stage": "experiment",
+      "dataset": "eval",
+      "expected_count": 200,
+      "complete": true,
+      "successful_calls_including_partial_questions": 200,
+      "successful_call_cost_including_partial_questions": {
+        "input_tokens": 56124,
+        "output_tokens": 1045,
+        "inference_seconds": 63.380271,
+        "queue_wait_seconds": 0.020341,
+        "client_elapsed_seconds": 244.316708
+      },
+      "request_error_count": 0,
+      "cost_requires_server_log_review": false,
+      "mean_inference_seconds_per_question": 0.316901355
+    },
+    {
+      "count": 200,
+      "correct": 115,
+      "accuracy": 0.575,
+      "format_valid_rate": 1.0,
+      "truncated_question_rate": 0.0,
+      "model_calls": 200,
+      "input_tokens": 104364,
+      "output_tokens": 800,
+      "output_characters": 800,
+      "inference_seconds": 52.150863,
+      "queue_seconds": 0.019211,
+      "client_seconds": 279.990876,
+      "client_timing_missing_calls": 0,
+      "recovered_calls": 0,
+      "recovery_seconds": 0,
+      "per_subject": {
+        "business_administration": {
+          "count": 20,
+          "accuracy": 0.6
+        },
+        "chinese_language_and_literature": {
+          "count": 20,
+          "accuracy": 0.35
+        },
+        "clinical_medicine": {
+          "count": 20,
+          "accuracy": 0.55
+        },
+        "college_chemistry": {
+          "count": 20,
+          "accuracy": 0.3
+        },
+        "college_economics": {
+          "count": 20,
+          "accuracy": 0.55
+        },
+        "college_programming": {
+          "count": 20,
+          "accuracy": 0.75
+        },
+        "computer_architecture": {
+          "count": 20,
+          "accuracy": 0.65
+        },
+        "education_science": {
+          "count": 20,
+          "accuracy": 0.65
+        },
+        "high_school_history": {
+          "count": 20,
+          "accuracy": 0.7
+        },
+        "logic": {
+          "count": 20,
+          "accuracy": 0.65
+        }
+      },
+      "run_id": "B-fewshot3-eval200-20261124",
+      "method": "fewshot",
+      "shots": 3,
+      "owner": "B",
+      "stage": "experiment",
+      "dataset": "eval",
+      "expected_count": 200,
+      "complete": true,
+      "successful_calls_including_partial_questions": 200,
+      "successful_call_cost_including_partial_questions": {
+        "input_tokens": 104364,
+        "output_tokens": 800,
+        "inference_seconds": 52.150863,
+        "queue_wait_seconds": 0.019211,
+        "client_elapsed_seconds": 279.990876
+      },
+      "request_error_count": 0,
+      "cost_requires_server_log_review": false,
+      "mean_inference_seconds_per_question": 0.260754315
+    }
+  ],
+  "transitions": {
+    "0->1": {
+      "有效但选错 / 有效但选错": 50,
+      "有效但选错 / 正确": 6,
+      "格式无效 / 有效但选错": 23,
+      "格式无效 / 格式无效": 1,
+      "格式无效 / 正确": 33,
+      "正确 / 有效但选错": 9,
+      "正确 / 正确": 78
+    },
+    "0->3": {
+      "有效但选错 / 有效但选错": 45,
+      "有效但选错 / 正确": 11,
+      "格式无效 / 有效但选错": 28,
+      "格式无效 / 正确": 29,
+      "正确 / 有效但选错": 12,
+      "正确 / 正确": 75
+    },
+    "1->3": {
+      "有效但选错 / 有效但选错": 72,
+      "有效但选错 / 正确": 10,
+      "格式无效 / 有效但选错": 1,
+      "正确 / 有效但选错": 12,
+      "正确 / 正确": 105
+    }
+  }
+}
