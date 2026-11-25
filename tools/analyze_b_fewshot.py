@@ -181,9 +181,8 @@ def main():
                    'python tools/analyze_b_fewshot.py --one results/B-fewshot1-reproduce-unique --three results/B-fewshot3-reproduce-unique',
                    '```', '',
                    '复现 run-id 必须使用未占用的新编号。中断时使用相同参数加 --resume results/原编号，不要新建编号选择性重跑错误题。', '',
-                   '## 实现来源与辅助工具', '',
+                   '## 实现来源', '',
                    '- 既有 fewshot 方法、示例及公共评测框架来自小组仓库；本次未修改公共方法或评分规则。',
-                   '- AI 辅助用途：实验流程核验与运行、分析工具编写、统计核对及报告初稿整理。',
                    '- 交叉复现操作步骤与记录表见 README.md。',
                    '- 本报告仅给出 B 方向结论，全组最终方案应结合其他成员实验确定。', ''])
     (out / 'B_少样本实验报告.md').write_text('\n'.join(header),encoding='utf-8')

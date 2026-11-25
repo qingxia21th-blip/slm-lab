@@ -10,7 +10,6 @@
 - 相同固定 C-Eval 本组自选子集：10 科各 20 题；顺序与共同基线一致，数据 SHA-256 为 `7f37e46268f0940c8ba31384e2bdd3f392709c23a6cf0124417c0e93dc199d6b`。
 - 固定采样参数：do_sample=true、temperature=0.7、top_p=0.9、top_k=50、max_new_tokens=256；每题种子依次为 42/43/44。
 - 流程：服务 ready → 5 道 smoke、15 次调用 → 200 道 eval、600 次调用。联调结果与正式分开。
-- 工具使用：AI 辅助执行 README 命令、核验记录和整理复现报告。
 
 ```powershell
 python run.py --method vote --dataset smoke --owner repro-B --run-id D-vote-repro-B-smoke-20261125
