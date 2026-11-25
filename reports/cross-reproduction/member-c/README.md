@@ -18,7 +18,7 @@ python run.py --method selfcheck --dataset eval --owner A --run-id A-repro-C-eva
 python run.py --method selfcheck --dataset eval --owner A --resume results/A-repro-C-eval-200-20261125
 ```
 
-正式实验在完成 161 题后因一次请求超时中断，随后通过 `--resume` 完成。保留的 `errors.jsonl` 是这次历史故障记录；最终 200 条预测和 400 条成功调用没有重复题号或调用标识。运行过程及限制见 [复现报告](reproduction_report.md)，与 C 原始结果的差异见 [对照分析](comparison.md)。
+正式实验在完成 161 题后因一次请求超时中断，随后通过 `--resume` 完成。保留的 `errors.jsonl` 是这次历史故障记录；最终 200 条预测和 400 条成功调用没有重复题号或调用标识。课程模板填写结果见 [C 方法交叉复现记录](C方法交叉复现记录.md)；运行过程及限制见 [复现报告](reproduction_report.md)，与 C 原始结果的差异见 [对照分析](comparison.md)。
 
 ## 文件结构
 
@@ -29,5 +29,6 @@ python run.py --method selfcheck --dataset eval --owner A --resume results/A-rep
 | `reference-original/C-selfcheck/` | C 已归档的原始正式实验及说明，共 6 个文件。 |
 | `figures/` | 从上述逐题记录生成的三张对照图。 |
 | `SHA256SUMS.txt` | 上述 17 份原始文件复制件的 SHA-256。 |
+| `C方法交叉复现记录.md` | 按课程交叉复现模板填写的摘要。 |
 
 `calls.jsonl` 保存每轮模型请求与原始响应；`predictions.jsonl` 保存最终答案、参考答案、评分及调用记录；`error_cases.jsonl` 保存未得分题。A 的正式运行额外保留 `errors.jsonl`，不能把其中一次历史请求错误误算为最终遗漏题目。归档不含密钥、认证请求头或个人 API 地址。
