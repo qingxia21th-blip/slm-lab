@@ -1,0 +1,39 @@
+{
+  "count": 5,
+  "correct": 0,
+  "accuracy": 0.0,
+  "format_valid_rate": 0.6,
+  "truncated_question_rate": 0.0,
+  "model_calls": 5,
+  "input_tokens": 926,
+  "output_tokens": 775,
+  "output_characters": 1195,
+  "inference_seconds": 42.253365,
+  "queue_seconds": 0.007685,
+  "client_seconds": 51.025956,
+  "per_subject": {
+    "college_programming": {
+      "count": 5,
+      "accuracy": 0.0
+    }
+  },
+  "run_id": "A-prompt-smoke-optioncompare",
+  "method": "prompt",
+  "shots": 0,
+  "owner": "A",
+  "stage": "experiment",
+  "dataset": "smoke",
+  "expected_count": 5,
+  "complete": true,
+  "successful_calls_including_partial_questions": 5,
+  "successful_call_cost_including_partial_questions": {
+    "input_tokens": 926,
+    "output_tokens": 775,
+    "inference_seconds": 42.253365,
+    "queue_wait_seconds": 0.007685,
+    "client_elapsed_seconds": 51.025956
+  },
+  "request_error_count": 0,
+  "cost_requires_server_log_review": false,
+  "mean_inference_seconds_per_question": 8.450673
+}
