@@ -1,0 +1,641 @@
+{
+  "method": "fewshot",
+  "shots": 3,
+  "dataset": "eval",
+  "sample_ids": [
+    "college_programming/val/15",
+    "college_programming/val/1",
+    "college_programming/val/24",
+    "college_programming/val/22",
+    "college_programming/val/21",
+    "college_programming/val/16",
+    "college_programming/val/3",
+    "college_programming/val/11",
+    "college_programming/val/28",
+    "college_programming/val/36",
+    "college_programming/val/7",
+    "college_programming/val/10",
+    "college_programming/val/25",
+    "college_programming/val/20",
+    "college_programming/val/8",
+    "college_programming/val/0",
+    "college_programming/val/31",
+    "college_programming/val/14",
+    "college_programming/val/9",
+    "college_programming/val/23",
+    "computer_architecture/val/8",
+    "computer_architecture/val/0",
+    "computer_architecture/val/6",
+    "computer_architecture/val/14",
+    "computer_architecture/val/20",
+    "computer_architecture/val/15",
+    "computer_architecture/val/4",
+    "computer_architecture/val/17",
+    "computer_architecture/val/12",
+    "computer_architecture/val/9",
+    "computer_architecture/val/10",
+    "computer_architecture/val/7",
+    "computer_architecture/val/13",
+    "computer_architecture/val/2",
+    "computer_architecture/val/1",
+    "computer_architecture/val/5",
+    "computer_architecture/val/18",
+    "computer_architecture/val/19",
+    "computer_architecture/val/11",
+    "computer_architecture/val/16",
+    "college_chemistry/val/11",
+    "college_chemistry/val/19",
+    "college_chemistry/val/8",
+    "college_chemistry/val/5",
+    "college_chemistry/val/16",
+    "college_chemistry/val/1",
+    "college_chemistry/val/21",
+    "college_chemistry/val/9",
+    "college_chemistry/val/2",
+    "college_chemistry/val/4",
+    "college_chemistry/val/6",
+    "college_chemistry/val/12",
+    "college_chemistry/val/18",
+    "college_chemistry/val/17",
+    "college_chemistry/val/13",
+    "college_chemistry/val/23",
+    "college_chemistry/val/3",
+    "college_chemistry/val/0",
+    "college_chemistry/val/7",
+    "college_chemistry/val/15",
+    "logic/val/17",
+    "logic/val/10",
+    "logic/val/15",
+    "logic/val/11",
+    "logic/val/2",
+    "logic/val/16",
+    "logic/val/21",
+    "logic/val/18",
+    "logic/val/20",
+    "logic/val/13",
+    "logic/val/8",
+    "logic/val/5",
+    "logic/val/3",
+    "logic/val/6",
+    "logic/val/12",
+    "logic/val/9",
+    "logic/val/14",
+    "logic/val/0",
+    "logic/val/1",
+    "logic/val/19",
+    "business_administration/val/22",
+    "business_administration/val/18",
+    "business_administration/val/21",
+    "business_administration/val/2",
+    "business_administration/val/16",
+    "business_administration/val/27",
+    "business_administration/val/29",
+    "business_administration/val/24",
+    "business_administration/val/15",
+    "business_administration/val/28",
+    "business_administration/val/8",
+    "business_administration/val/1",
+    "business_administration/val/30",
+    "business_administration/val/3",
+    "business_administration/val/32",
+    "business_administration/val/6",
+    "business_administration/val/5",
+    "business_administration/val/10",
+    "business_administration/val/11",
+    "business_administration/val/17",
+    "college_economics/val/5",
+    "college_economics/val/27",
+    "college_economics/val/20",
+    "college_economics/val/46",
+    "college_economics/val/37",
+    "college_economics/val/31",
+    "college_economics/val/6",
+    "college_economics/val/35",
+    "college_economics/val/17",
+    "college_economics/val/23",
+    "college_economics/val/16",
+    "college_economics/val/22",
+    "college_economics/val/40",
+    "college_economics/val/4",
+    "college_economics/val/9",
+    "college_economics/val/42",
+    "college_economics/val/33",
+    "college_economics/val/44",
+    "college_economics/val/53",
+    "college_economics/val/3",
+    "chinese_language_and_literature/val/15",
+    "chinese_language_and_literature/val/12",
+    "chinese_language_and_literature/val/3",
+    "chinese_language_and_literature/val/22",
+    "chinese_language_and_literature/val/10",
+    "chinese_language_and_literature/val/1",
+    "chinese_language_and_literature/val/11",
+    "chinese_language_and_literature/val/8",
+    "chinese_language_and_literature/val/18",
+    "chinese_language_and_literature/val/5",
+    "chinese_language_and_literature/val/2",
+    "chinese_language_and_literature/val/21",
+    "chinese_language_and_literature/val/14",
+    "chinese_language_and_literature/val/17",
+    "chinese_language_and_literature/val/4",
+    "chinese_language_and_literature/val/19",
+    "chinese_language_and_literature/val/7",
+    "chinese_language_and_literature/val/6",
+    "chinese_language_and_literature/val/9",
+    "chinese_language_and_literature/val/20",
+    "high_school_history/val/7",
+    "high_school_history/val/0",
+    "high_school_history/val/11",
+    "high_school_history/val/16",
+    "high_school_history/val/18",
+    "high_school_history/val/1",
+    "high_school_history/val/12",
+    "high_school_history/val/14",
+    "high_school_history/val/10",
+    "high_school_history/val/15",
+    "high_school_history/val/8",
+    "high_school_history/val/3",
+    "high_school_history/val/19",
+    "high_school_history/val/6",
+    "high_school_history/val/17",
+    "high_school_history/val/5",
+    "high_school_history/val/4",
+    "high_school_history/val/13",
+    "high_school_history/val/9",
+    "high_school_history/val/2",
+    "education_science/val/24",
+    "education_science/val/5",
+    "education_science/val/23",
+    "education_science/val/0",
+    "education_science/val/26",
+    "education_science/val/18",
+    "education_science/val/22",
+    "education_science/val/6",
+    "education_science/val/11",
+    "education_science/val/19",
+    "education_science/val/17",
+    "education_science/val/15",
+    "education_science/val/1",
+    "education_science/val/9",
+    "education_science/val/21",
+    "education_science/val/25",
+    "education_science/val/7",
+    "education_science/val/2",
+    "education_science/val/3",
+    "education_science/val/8",
+    "clinical_medicine/val/5",
+    "clinical_medicine/val/12",
+    "clinical_medicine/val/8",
+    "clinical_medicine/val/3",
+    "clinical_medicine/val/9",
+    "clinical_medicine/val/13",
+    "clinical_medicine/val/16",
+    "clinical_medicine/val/6",
+    "clinical_medicine/val/20",
+    "clinical_medicine/val/17",
+    "clinical_medicine/val/14",
+    "clinical_medicine/val/11",
+    "clinical_medicine/val/21",
+    "clinical_medicine/val/18",
+    "clinical_medicine/val/7",
+    "clinical_medicine/val/2",
+    "clinical_medicine/val/4",
+    "clinical_medicine/val/10",
+    "clinical_medicine/val/19",
+    "clinical_medicine/val/15"
+  ],
+  "config": {
+    "dataset_revision": "617524a00b307ff6f9933702f724131fe12ca7ce",
+    "subjects": [
+      "college_programming",
+      "computer_architecture",
+      "college_chemistry",
+      "logic",
+      "business_administration",
+      "college_economics",
+      "chinese_language_and_literature",
+      "high_school_history",
+      "education_science",
+      "clinical_medicine"
+    ],
+    "questions_per_subject": 20,
+    "seed": 42,
+    "vote_seeds": [
+      42,
+      43,
+      44
+    ],
+    "generation": {
+      "max_new_tokens": 256,
+      "do_sample": false,
+      "temperature": 0.7,
+      "top_p": 0.9,
+      "top_k": 50,
+      "repetition_penalty": 1.0
+    },
+    "shots": 3,
+    "examples": [
+      {
+        "id": "college_programming/dev/0",
+        "subject": "college_programming",
+        "question": "在有n(n>1000)个元素的升序数组A中查找关键字x。查找算法的伪代码如下所示。\nk=0;\nwhile(k<n且A[k]<x)k=k+3；\nif(k<n且A[k]==x)查找成功；\nelse if(k-1<n且A[k-1]==x)查找成功；\nelse if(k-2<n且A[k-2]==x)查找成功；\nelse 查找失败；\n本算法与折半查找算法相比，有可能具有更少比较次数的情形是____",
+        "options": {
+          "A": "当 x 不在数组中",
+          "B": "当 x 接近数组开头处",
+          "C": "当 x 接近数组结尾处",
+          "D": "当 x 位于数组中间位置"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "college_programming/dev/1",
+        "subject": "college_programming",
+        "question": "先序序列为a，b，c的不同二叉树的个数是____",
+        "options": {
+          "A": "3",
+          "B": "5",
+          "C": "4",
+          "D": "6"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "college_programming/dev/2",
+        "subject": "college_programming",
+        "question": "若森林F有15条边、25个结点，则F包含树的个数是____",
+        "options": {
+          "A": "8",
+          "B": "9",
+          "C": "10",
+          "D": "11"
+        },
+        "answer": "C"
+      },
+      {
+        "id": "computer_architecture/dev/0",
+        "subject": "computer_architecture",
+        "question": "和MOS型RAM比较，双极型RAM的特点是____。",
+        "options": {
+          "A": "速度快、集成度低、位功耗高",
+          "B": "速度快、集成度高、位功耗高",
+          "C": "速度快、集成度低、位功耗低",
+          "D": "速度慢、集成度低、位功耗高"
+        },
+        "answer": "A"
+      },
+      {
+        "id": "computer_architecture/dev/1",
+        "subject": "computer_architecture",
+        "question": "一个C语言程序在一台32位机器上运行，程序中定义了3个变量x、y、z，其中x和z是int型，y为short型。当x=127，y=-9时，执行赋值语句z=x+y后，x、y、z的值分别是____。",
+        "options": {
+          "A": "x=0000007FH，y=FFF9H，z=00000076H",
+          "B": "x=0000007FH，y=FFF9H，z=FFFF0076H",
+          "C": "x=0000007FH，y=FFF7H，z=FFFF0076H",
+          "D": "x=0000007FH，y=FFF7H，z=00000076H"
+        },
+        "answer": "D"
+      },
+      {
+        "id": "computer_architecture/dev/2",
+        "subject": "computer_architecture",
+        "question": "一台有完整的层次储存器的MIPS计算机，LW指令访存的最少次数为____",
+        "options": {
+          "A": "0",
+          "B": "1",
+          "C": "2",
+          "D": "3"
+        },
+        "answer": "A"
+      },
+      {
+        "id": "college_chemistry/dev/0",
+        "subject": "college_chemistry",
+        "question": "下列分子中，不存在离域π键的是____",
+        "options": {
+          "A": "$O_3$",
+          "B": "$SO_3$",
+          "C": "$HNO_3$",
+          "D": "$HNO_2$"
+        },
+        "answer": "D"
+      },
+      {
+        "id": "college_chemistry/dev/1",
+        "subject": "college_chemistry",
+        "question": "下列物质加入电池负极溶液中，使$Zn^{2+}$/$Zn$-$H^+$/$H_2$组成的原电池电动势增大的是____",
+        "options": {
+          "A": "$ZnSO_4$固体",
+          "B": "Zn粒",
+          "C": "$Na_2S$溶液",
+          "D": "$Na_2SO_4$固体"
+        },
+        "answer": "C"
+      },
+      {
+        "id": "college_chemistry/dev/2",
+        "subject": "college_chemistry",
+        "question": "下列各组物质中，制冷效果最好的是____",
+        "options": {
+          "A": "冰",
+          "B": "冰+食盐",
+          "C": "冰+$CaCl_2·6H_2O$",
+          "D": "冰+$CaCl_2$"
+        },
+        "answer": "C"
+      },
+      {
+        "id": "logic/dev/0",
+        "subject": "logic",
+        "question": "1991年6月15日，菲律宾吕宋岛上的皮纳图博火山突然大喷发，2000万吨二氧化硫气体冲入平流层，形成的霾像毯子一样盖在地球上空，把部分要照射到地球的阳光反射回太空几年之后，气象学家发现这层霾使得当时地球表面的温度累计下降了0．5℃，而皮纳图博火山喷发前的一个世纪，因人类活动而造成的温室效应已经使地球表面温度升高1℃。某位持“人工气候改造论”的科学家据此认为，可以用火箭弹等方式将二氧化硫充入大气层，阻挡部分阳光，达到地球表面降温的目的。以下哪项如果为真,最能对该科学家的提议构成质疑?____",
+        "options": {
+          "A": "如果利用火箭弹将二氧化硫充入大气层，会导致航空乘客呼吸不适。",
+          "B": "火山喷发形成的降温效应只是暂时的，经过一段时间温度将再次回升。",
+          "C": "可以把大气层中的碳取出来存储在地下，减少大气层的碳含量。",
+          "D": "不论何种方式，“人工气候改造”都将破坏地区的大气层结构。"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "logic/dev/1",
+        "subject": "logic",
+        "question": "某市消费者权益保护条例明确规定，消费者对其所购商品可以“7天内无理由退货”，但这项规定出台后并未得到顺利执行，众多消费者在7天内“无理由”退货时，常常遭遇商家的阻挠，他们以商品已作特价处理、商品已经开封或使用等理由拒绝退货。以下哪项如果为真,最能质疑商家阻挠退货的理由。____",
+        "options": {
+          "A": "开封验货后，如果商品规格、质量等问题来自消费者本人，他们应为此承担责任。",
+          "B": "那些作特价处理的商品，本来质量就没有保证。",
+          "C": "如果不开封验货，就不能知道商品是否存在质量问题。",
+          "D": "商品一旦开封或使用了，即使不存在问题，消费者也可以选择退货。"
+        },
+        "answer": "D"
+      },
+      {
+        "id": "logic/dev/2",
+        "subject": "logic",
+        "question": "张教授：毕加索的每幅画都是杰作。李研究员：不对。有几幅达维和特莱克劳斯的绘画杰作也陈列在巴黎罗浮宫。李研究员显然认为张教授话中包含了以下哪项断定?____",
+        "options": {
+          "A": "只有毕加索的画才是杰作。",
+          "B": "只有毕加索的绘画杰作才陈列在罗浮宫。",
+          "C": "达维和特莱克劳斯的绘画称不上杰作。",
+          "D": "罗浮宫中陈列的画都是杰作。"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "business_administration/dev/0",
+        "subject": "business_administration",
+        "question": "有一项年金，前3年无流入，后5年每年年初流入500万元，假设年利率为10%，(P/A，10%，5)=3.7908，(P/S，10%，3)=0.7513，(P/S，10%，2)=0.8264，其现值为____万元。",
+        "options": {
+          "A": "1994",
+          "B": "1566",
+          "C": "1813",
+          "D": "1523"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "business_administration/dev/1",
+        "subject": "business_administration",
+        "question": "企业缴纳的耕地占用税，应在____科目核算。",
+        "options": {
+          "A": "应交税费",
+          "B": "管理费用",
+          "C": "在建工程",
+          "D": "其他应付款"
+        },
+        "answer": "C"
+      },
+      {
+        "id": "business_administration/dev/2",
+        "subject": "business_administration",
+        "question": "注册会计师在确定重要性时通常选定一个基准。下列因素中，注册会计师在选择基准时不需要考虑的是____。",
+        "options": {
+          "A": "被审计单位的性质",
+          "B": "以前年度审计调整的金额",
+          "C": "基准的相对波动性",
+          "D": "是否存在财务报表使用者特别关注的项目"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "college_economics/dev/0",
+        "subject": "college_economics",
+        "question": "考虑以下小型开放经济的数据：Y=1000，C=700，G=150，I=250-1000r*。如果世界利率为5%，那么小型开放经济的净出口为____。",
+        "options": {
+          "A": "50",
+          "B": "-50",
+          "C": "150",
+          "D": "-150"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "college_economics/dev/1",
+        "subject": "college_economics",
+        "question": "已知一垄断企业成本函数为TC=5Q2+20Q+10，产品的需求函数为Q=140-P。利润最大化的产量为____。",
+        "options": {
+          "A": "10",
+          "B": "5",
+          "C": "3",
+          "D": "15"
+        },
+        "answer": "A"
+      },
+      {
+        "id": "college_economics/dev/2",
+        "subject": "college_economics",
+        "question": "如果消费与实际利率负相关，则______。",
+        "options": {
+          "A": "IS曲线更平坦",
+          "B": "IS曲线更陡峭",
+          "C": "LM曲线更平坦",
+          "D": "LM曲线更陡峭"
+        },
+        "answer": "A"
+      },
+      {
+        "id": "chinese_language_and_literature/dev/0",
+        "subject": "chinese_language_and_literature",
+        "question": "“闯关东”中的“关东”指____。",
+        "options": {
+          "A": "东北",
+          "B": "西北",
+          "C": "华北",
+          "D": "塞外"
+        },
+        "answer": "A"
+      },
+      {
+        "id": "chinese_language_and_literature/dev/1",
+        "subject": "chinese_language_and_literature",
+        "question": "八股文是____。",
+        "options": {
+          "A": "八种文体",
+          "B": "一种程式化的文章样式",
+          "C": "八种修辞方式",
+          "D": "由八个部分构成的文章"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "chinese_language_and_literature/dev/2",
+        "subject": "chinese_language_and_literature",
+        "question": "清末被誉为“诗界革命”一面旗帜的是____。",
+        "options": {
+          "A": "王国维",
+          "B": "梁启超",
+          "C": "谭嗣同",
+          "D": "黄遵宪"
+        },
+        "answer": "D"
+      },
+      {
+        "id": "high_school_history/dev/0",
+        "subject": "high_school_history",
+        "question": "北宋前期，统治者认为：\"富者田连阡陌，为国家守财尔\"，采取\"不抑兼并\"的土地政策。这导致北宋____",
+        "options": {
+          "A": "自然经济逐渐解体",
+          "B": "自耕农经济发展受阻",
+          "C": "重农抑商政策瓦解",
+          "D": "土地所有制发生质变"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "high_school_history/dev/1",
+        "subject": "high_school_history",
+        "question": "杜鲁门称,杜鲁门主义和马歇尔计划是“一个胡桃的两半”。下列理解不正确的是____",
+        "options": {
+          "A": "都是美国遏制战略的组成部分",
+          "B": "都以经济和军事援助为主要形式",
+          "C": "都着眼于反共反苏",
+          "D": "都为了美国的政治和经济利益"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "high_school_history/dev/2",
+        "subject": "high_school_history",
+        "question": "康熙皇帝任命曹雪芹的祖父曹寅主持江宁织造局的生产。根据当时的制度，该局产品____",
+        "options": {
+          "A": "全部投放市场，收入归皇室",
+          "B": "全部供皇室使用，不投放市场",
+          "C": "部分用于纳税，部分投放市场",
+          "D": "部分供皇室使用，部分投放市场"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "education_science/dev/0",
+        "subject": "education_science",
+        "question": "根据我国心理学家冯忠良教授的学习分类，培养学生品德要通过____。",
+        "options": {
+          "A": "知识的学习",
+          "B": "技能的学习",
+          "C": "行为规范的学习",
+          "D": "态度的学习"
+        },
+        "answer": "C"
+      },
+      {
+        "id": "education_science/dev/1",
+        "subject": "education_science",
+        "question": "开设跨学科课程或建立跨学科专业体现了高等教育课程发展的____。",
+        "options": {
+          "A": "综合化趋势",
+          "B": "多样化趋势",
+          "C": "人文化趋势",
+          "D": "科学化趋势"
+        },
+        "answer": "A"
+      },
+      {
+        "id": "education_science/dev/2",
+        "subject": "education_science",
+        "question": "心智技能的特点有____。",
+        "options": {
+          "A": "物质性、外显性、简缩性",
+          "B": "观念性、内潜性、简缩性",
+          "C": "物质性、外显性、展开性",
+          "D": "观念性、内潜性、展开性"
+        },
+        "answer": "B"
+      },
+      {
+        "id": "clinical_medicine/dev/0",
+        "subject": "clinical_medicine",
+        "question": "下列哪项不是急性心肌梗死患者溶栓治疗的禁忌证____",
+        "options": {
+          "A": "发病6小时，心电图ST段抬高＞0．2mY",
+          "B": "有慢性严重高血压病史",
+          "C": "可疑为主动脉夹层",
+          "D": "近期(2～4周)有活动性内脏出血"
+        },
+        "answer": "A"
+      },
+      {
+        "id": "clinical_medicine/dev/1",
+        "subject": "clinical_medicine",
+        "question": "结核病的细胞免疫反应中起主要作用的细胞为____",
+        "options": {
+          "A": "B淋巴细胞",
+          "B": "巨噬细胞",
+          "C": "T淋巴细胞",
+          "D": "嗜酸性粒细胞"
+        },
+        "answer": "C"
+      },
+      {
+        "id": "clinical_medicine/dev/2",
+        "subject": "clinical_medicine",
+        "question": "Ⅱ型呼吸衰竭的实验室指标是____",
+        "options": {
+          "A": "$PaO_2$ 50mmHg，$PaCO_2$ 60mmHg",
+          "B": "$PaO_2$ ＞60mmHg，$PaCO_2$ ＜50mmHg",
+          "C": "$PaO_2$ ＜60mmHg，$PaCO_2$ ＞50mmHg",
+          "D": "$PaO_2$ ＜55mmHg，$PaCO_2$ ＞50mmHg"
+        },
+        "answer": "C"
+      }
+    ]
+  },
+  "data_sha256": "7f37e46268f0940c8ba31384e2bdd3f392709c23a6cf0124417c0e93dc199d6b",
+  "source_sha256": {
+    "client.py": "8149148afd9e99ae650904039e7d177e6e245cf9beeb3e349fc9df693855f73c",
+    "evaluate.py": "ae354b770b79d477f978bfc49faa17df2184369bb4edad3a4c01112616ec314d",
+    "prepare_data.py": "8fcd611394f061bd820322aba369022128dc47ebbae7f8a0eea3ac20f3820f9d",
+    "run.py": "1f1e72b4f915bbf25a751dff425afce2931ecd9dd920987b3ad927fcd57005f1",
+    "methods\\__init__.py": "416c15e2c13f384f6fdb17850efe3feb0df178a762edc394a3faf02193b4d255",
+    "methods\\baseline.py": "745e100bdf750d7cc910761721d177573f06953fcde8deb7772c694c1f831e4a",
+    "methods\\fewshot.py": "69e2112136fa07194ecf8e8ebd5a17513882b14c3cd6803044fc7b52160d6f16",
+    "methods\\prompt.py": "9ec55e8943589f33f5618e31de9ab368df8b612be2bd0db74d7cbf3c36d50e8b",
+    "methods\\selfcheck.py": "299dac62024f6e8d58af7a3eebc4b868952fae48a66cc8f07f54658de3325a9b",
+    "methods\\vote.py": "cc5d32b516354e4753f596d552012caf2c7def60bea1baf5be05f3dfec7d32f2"
+  },
+  "model": {
+    "model": "Qwen2.5-1.5B-Instruct",
+    "repo_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+    "device": "cuda:0",
+    "device_name": "AMD Radeon RX 9060 XT",
+    "dtype": "bfloat16",
+    "torch_version": "2.9.1+rocm7.2.1",
+    "hip_version": "7.2.53211-158bd99533",
+    "transformers_version": "4.57.6",
+    "cpu_threads": 8,
+    "attention_implementation": "eager",
+    "chat_template_sha256": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+    "code_sha256": "60fe7bbf0943955579f00ba22bbc47644ab6906d26b514801162ae3934f86e43",
+    "max_context_tokens": 8192,
+    "max_new_tokens": 1024,
+    "serialization": "one inference at a time",
+    "warmup_excluded_from_request_timing": true,
+    "finite_logits_check_passed": true
+  },
+  "created_at": "2026-11-25T09:57:57.049243+00:00",
+  "git": {
+    "commit": "3cd4126c27fde7f51e3e7347c6a9999df2674beb",
+    "dirty": false
+  },
+  "python": "3.12.16 (main, Nov 11 2026, 00:20:04) [MSC v.1944 64 bit (AMD64)]",
+  "owner": "C",
+  "stage": "experiment"
+}
