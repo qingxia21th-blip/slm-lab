@@ -41,8 +41,8 @@ def state(row):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument('--one', type=Path, default=ROOT / 'results/B-fewshot1-eval200-20261124')
-    ap.add_argument('--three', type=Path, default=ROOT / 'results/B-fewshot3-eval200-20261124')
+    ap.add_argument('--one', type=Path, default=ROOT / 'reports/member-b-fewshot/runs/B-fewshot1-eval200-20261124')
+    ap.add_argument('--three', type=Path, default=ROOT / 'reports/member-b-fewshot/runs/B-fewshot3-eval200-20261124')
     ap.add_argument('--output', type=Path, default=ROOT / 'reports/member-b-fewshot')
     args = ap.parse_args()
     out = args.output.resolve()
@@ -181,12 +181,11 @@ def main():
                    'python tools/analyze_b_fewshot.py --one results/B-fewshot1-reproduce-unique --three results/B-fewshot3-reproduce-unique',
                    '```', '',
                    '复现 run-id 必须使用未占用的新编号。中断时使用相同参数加 --resume results/原编号，不要新建编号选择性重跑错误题。', '',
-                   '## 贡献与尚需真人完成的事项', '',
+                   '## 贡献、AI 辅助与复现状态', '',
                    '- 既有 fewshot 方法、示例及公共评测框架来自小组仓库；本次未修改公共方法或评分规则。',
                    '- 本次在用户授权下由 AI 辅助核验协议、执行两套正式实验、编写逐题分析工具、生成报告与讲解材料；不能表述为 B 独立手写原始代码。',
-                   '- B 需要亲自阅读并理解 methods/fewshot.py，核查案例和报告，能解释控制变量、示例隔离、解析规则及成本。',
-                   '- 真实组员交叉复现尚未完成：请另一名成员复现 B 的关键实验，B 再复现另一成员的实验，并记录人员、日期、命令和差异。AI 执行不能冒充真人交叉复现。',
-                   '- 全组最终方案尚需结合 A/C/D 的实验确定；不能只根据 B 的结果代表全组做选择。', ''])
+                   '- 交叉复现状态：尚无已完成的真实组员复现记录。操作步骤及登记表见 README.md，完成后据实登记。',
+                   '- 本报告仅给出 B 方向结论，全组最终方案应结合其他成员实验确定。', ''])
     (out / 'B_少样本实验报告.md').write_text('\n'.join(header),encoding='utf-8')
     chosen=[]
     criteria=[('格式无效变为正确',lambda a,b,c: a['answer'] is None and c['correct']),
