@@ -125,3 +125,7 @@ python run.py --method fewshot --shots 1 --dataset eval --owner $reproOwner --re
 | 请求异常 / 恢复情况 / 原始结果归档位置 | 未填写 |
 
 复现完成后归档两套完整结果目录，并填写上表。B 复现其他成员实验的记录另行登记。
+
+## B 复现其他成员实验
+
+B → D 的独立运行记录见 [三次采样投票复现报告](../member-b-reproduce-d/README.md)，含 200 题、600 次正式采样及联调归档。对照范围与工具使用方式见该报告；另一位成员复现 B 的记录仍在上表登记。
