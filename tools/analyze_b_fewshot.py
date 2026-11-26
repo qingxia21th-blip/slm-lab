@@ -39,6 +39,61 @@ def state(row):
     return '格式无效' if row['answer'] is None else ('正确' if row['answer'] == row['gold'] else '有效但选错')
 
 
+def comparison_paragraphs(rows, summaries):
+    """根据当前三组记录生成比较结论，不沿用归档实验的数值或案例。"""
+    require(len(rows) == len(summaries) == 3, '比较需要 0/1/3-shot 三组记录')
+    count = len(rows[1])
+    require(count > 0 and all(len(group) == count for group in rows), '比较题数必须一致且非空')
+    correct = [sum(r['answer'] == r['gold'] for r in group) for group in rows]
+    accuracy = [value / count for value in correct]
+    valid = [sum(r['answer'] is not None for r in group) / count for group in rows]
+    gain = sum(a['answer'] != a['gold'] and b['answer'] == b['gold']
+               for a, b in zip(rows[1], rows[2]))
+    loss = sum(a['answer'] == a['gold'] and b['answer'] != b['gold']
+               for a, b in zip(rows[1], rows[2]))
+
+    def change(current, previous, unit):
+        delta = round(current - previous, 6)
+        if delta == 0:
+            return '不变'
+        amount = f'{abs(delta):,.3f}' if unit == '秒' else f'{abs(delta):,}'
+        return f'{"增加" if delta > 0 else "减少"} {amount} {unit}'
+
+    paragraphs = [
+        f'3-shot 相对 1-shot：准确率变化 {(accuracy[2]-accuracy[1])*100:+.1f} 个百分点；'
+        f'输入 {change(summaries[2]["input_tokens"], summaries[1]["input_tokens"], "token")}。'
+        '该比较只研究这套固定示例的数量，不能推广到任意示例选择方式。',
+        f'当前输入中，1-shot 准确率为 {accuracy[1]:.1%}（{correct[1]}/{count}），'
+        f'3-shot 为 {accuracy[2]:.1%}（{correct[2]}/{count}）；'
+        f'对齐后，1→3 有 {gain} 题变对、{loss} 题变错。'
+        f'1-shot 的格式有效率为 {valid[1]:.1%}，3-shot 为 {valid[2]:.1%}。',
+    ]
+    if correct[1] != correct[2]:
+        best = 1 if correct[1] > correct[2] else 2
+        other = 3 - best
+        shot = (0, 1, 3)[best]
+        decision = f'若优先看本次准确率，可考虑 {shot}-shot；'
+        decision += f'其输入相对另一配置{change(summaries[best]["input_tokens"], summaries[other]["input_tokens"], "token")}。'
+    else:
+        decision = '本次 1-shot 与 3-shot 准确率相同。'
+        if summaries[1]['input_tokens'] != summaries[2]['input_tokens']:
+            cheaper = 1 if summaries[1]['input_tokens'] < summaries[2]['input_tokens'] else 3
+            decision += f'若优先减少输入 token，可考虑 {cheaper}-shot。'
+        else:
+            decision += '两者输入 token 也相同，当前结果不支持按这两项指标推荐其中之一。'
+    paragraphs.append(decision + '这只是本固定子集上的单轮比较，不支持一般性优劣结论；'
+                      '最终选择还应结合格式有效率、输出 token 与推理耗时。')
+    costs = []
+    for index, shot in ((1, 1), (2, 3)):
+        costs.append(f'{shot}-shot 的输入 {change(summaries[index]["input_tokens"], summaries[0]["input_tokens"], "token")}，'
+                     f'输出 token {change(summaries[index]["output_tokens"], summaries[0]["output_tokens"], "token")}，'
+                     f'服务端推理耗时{change(summaries[index]["inference_seconds"], summaries[0]["inference_seconds"], "秒")}')
+    paragraphs.append('相对共同基线，' + '；'.join(costs) + '。'
+                      '这些是跨运行记录的比较，不能仅凭输入长度推断实际耗时，也不能据此宣称严格加速；'
+                      '输出长度与时延的关系仍需同条件计时对照验证。')
+    return paragraphs
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--one', type=Path, default=ROOT / 'reports/member-b-fewshot/runs/B-fewshot1-eval200-20261124')
@@ -77,6 +132,7 @@ def main():
             require(q['answer'] == r['gold'] and parse_answer(text(r)) == r['answer'], '参考答案或统一解析不一致')
             require(r['correct'] == (r['answer'] == r['gold']), '逐题正确性不一致')
         require(summary['correct'] == sum(r['correct'] for r in group), '汇总准确率不一致')
+        require(summary['accuracy'] == sum(r['correct'] for r in group) / len(group), '汇总准确率与逐题结果不一致')
         require(summary['format_valid_rate'] == sum(r['answer'] is not None for r in group) / 200, '格式有效率不一致')
         if i:
             shots = (1, 3)[i - 1]
@@ -151,12 +207,10 @@ def main():
         header.extend([f'- {shot}-shot 相对基线：准确率变化 {delta:+.1f} 个百分点；错→对 {gain} 题，对→错 {loss} 题，净变化 {gain-loss:+d} 题。',
                        f'  - 错→对中，基线格式无效→正确 {format_gain} 题，基线有效但选错→正确 {valid_gain} 题。前者是可观测的格式状态变化，不能断言其全部来自知识或推理能力提高。',
                        f'  - 输入 token 为基线 {sums[i]["input_tokens"]/sums[0]["input_tokens"]:.2f} 倍；服务端累计推理耗时为基线 {sums[i]["inference_seconds"]/sums[0]["inference_seconds"]:.2f} 倍（仅作本次记录比较）。'])
-    delta13=(sums[2]['accuracy']-sums[1]['accuracy'])*100
-    header.extend(['', f'3-shot 相对 1-shot：准确率变化 {delta13:+.1f} 个百分点；输入增加 {sums[2]["input_tokens"]-sums[1]["input_tokens"]:,} token。该比较只研究这套固定示例的数量，不能推广到任意示例选择方式。', '',
-                   '一个能直接说明格式影响的例子是 `college_programming/val/10`：基线回答“答案是D，连续不连续都可以。”，1-shot 回答“答案：D”，参考答案为 D。基线文本在语义上已经选择了 D，但没有满足预先固定的格式，因此得分变化不能视为新获得知识。这里仅作文本解释，不另改解析器补分。', '',
-                   '完整三状态转移计数见 analysis.json，所有 200 题的答案对齐见 paired_results.jsonl。', '',
-                   '本次 B 方向可优先推荐 1-shot：其准确率 58.5%（117/200），3-shot 为 57.5%（115/200），前者输入更少。但两题差异不支持一般性优劣结论；对齐后，1→3 有 10 题变对、12 题变错。3-shot 的格式有效率为 100%，1-shot 为 99.5%，也应同时报告。', '',
-                   '虽然少样本输入增加，本次输出 token 反而减少，记录中的服务端推理耗时也较短。不能只按输入长度推断实际耗时，也不能用跨日基线宣称严格加速；可能的输出长度影响仍需同条件计时对照验证。', '',
+    for paragraph in comparison_paragraphs(rows, sums):
+        header.extend(['', paragraph])
+    header.extend(['', '完整三状态转移计数见 analysis.json，所有 200 题的答案对齐见 paired_results.jsonl。'
+                   '代表性案例依据当前输入生成，见 B_代表性案例.md。', '',
                    '## 各学科准确率', '', '| 学科（各 20 题） | 0-shot | 1-shot | 3-shot |', '| --- | ---: | ---: | ---: |'])
     for subject in config['subjects']:
         header.append('| '+SUBJECTS[subject]+' | '+' | '.join(f'{s["per_subject"][subject]["accuracy"]:.0%}' for s in sums)+' |')
