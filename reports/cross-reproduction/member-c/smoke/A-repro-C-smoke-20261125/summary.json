@@ -1,0 +1,67 @@
+{
+  "count": 5,
+  "correct": 3,
+  "accuracy": 0.6,
+  "format_valid_rate": 1.0,
+  "truncated_question_rate": 0.0,
+  "model_calls": 10,
+  "input_tokens": 1991,
+  "output_tokens": 64,
+  "output_characters": 74,
+  "inference_seconds": 3.705731,
+  "queue_seconds": 10.802832,
+  "client_seconds": 63.357625,
+  "client_timing_missing_calls": 0,
+  "recovered_calls": 0,
+  "recovery_seconds": 0,
+  "per_subject": {
+    "college_programming": {
+      "count": 5,
+      "accuracy": 0.6
+    }
+  },
+  "run_id": "A-repro-C-smoke-20261125",
+  "method": "selfcheck",
+  "shots": 0,
+  "owner": "A",
+  "stage": "experiment",
+  "dataset": "smoke",
+  "expected_count": 5,
+  "complete": true,
+  "wrong_to_correct": 1,
+  "correct_to_wrong": 0,
+  "initial_baseline": {
+    "count": 5,
+    "correct": 2,
+    "accuracy": 0.4,
+    "format_valid_rate": 0.6,
+    "truncated_question_rate": 0.0,
+    "model_calls": 5,
+    "input_tokens": 731,
+    "output_tokens": 44,
+    "output_characters": 54,
+    "inference_seconds": 2.4760590000000002,
+    "queue_seconds": 1.341355,
+    "client_seconds": 11.800972,
+    "client_timing_missing_calls": 0,
+    "recovered_calls": 0,
+    "recovery_seconds": 0,
+    "per_subject": {
+      "college_programming": {
+        "count": 5,
+        "accuracy": 0.4
+      }
+    }
+  },
+  "successful_calls_including_partial_questions": 10,
+  "successful_call_cost_including_partial_questions": {
+    "input_tokens": 1991,
+    "output_tokens": 64,
+    "inference_seconds": 3.705731,
+    "queue_wait_seconds": 10.802832,
+    "client_elapsed_seconds": 63.357625
+  },
+  "request_error_count": 0,
+  "cost_requires_server_log_review": false,
+  "mean_inference_seconds_per_question": 0.7411462
+}

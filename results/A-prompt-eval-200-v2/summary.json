@@ -1,0 +1,78 @@
+{
+  "count": 200,
+  "correct": 108,
+  "accuracy": 0.54,
+  "format_valid_rate": 0.99,
+  "truncated_question_rate": 0.015,
+  "model_calls": 200,
+  "input_tokens": 52364,
+  "output_tokens": 12606,
+  "output_characters": 19056,
+  "inference_seconds": 679.736601,
+  "queue_seconds": 0.026837,
+  "client_seconds": 1553.731848,
+  "client_timing_missing_calls": 3,
+  "recovered_calls": 3,
+  "recovery_seconds": 212.615552,
+  "per_subject": {
+    "business_administration": {
+      "count": 20,
+      "accuracy": 0.65
+    },
+    "chinese_language_and_literature": {
+      "count": 20,
+      "accuracy": 0.3
+    },
+    "clinical_medicine": {
+      "count": 20,
+      "accuracy": 0.7
+    },
+    "college_chemistry": {
+      "count": 20,
+      "accuracy": 0.45
+    },
+    "college_economics": {
+      "count": 20,
+      "accuracy": 0.5
+    },
+    "college_programming": {
+      "count": 20,
+      "accuracy": 0.55
+    },
+    "computer_architecture": {
+      "count": 20,
+      "accuracy": 0.55
+    },
+    "education_science": {
+      "count": 20,
+      "accuracy": 0.5
+    },
+    "high_school_history": {
+      "count": 20,
+      "accuracy": 0.7
+    },
+    "logic": {
+      "count": 20,
+      "accuracy": 0.5
+    }
+  },
+  "run_id": "A-prompt-eval-200-v2",
+  "method": "prompt",
+  "shots": 0,
+  "owner": "A",
+  "stage": "experiment",
+  "dataset": "eval",
+  "expected_count": 200,
+  "complete": true,
+  "successful_calls_including_partial_questions": 200,
+  "successful_call_cost_including_partial_questions": {
+    "input_tokens": 52364,
+    "output_tokens": 12606,
+    "inference_seconds": 679.736601,
+    "queue_wait_seconds": 0.026837,
+    "client_elapsed_seconds": 1553.731848
+  },
+  "request_error_count": 0,
+  "cost_requires_server_log_review": false,
+  "mean_inference_seconds_per_question": 3.3986830049999996
+}

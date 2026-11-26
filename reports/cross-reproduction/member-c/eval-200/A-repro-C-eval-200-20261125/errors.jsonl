@@ -1,0 +1,1 @@
+{"sample_id": "education_science/val/5", "error": "/generate/reliable 等待超过 60 秒。请检查接口；已有实验可用 --resume 续跑。", "time": "2026-11-25T12:00:36.647486+00:00", "note": "需核对服务端日志，网络失败不代表模型未执行。"}
