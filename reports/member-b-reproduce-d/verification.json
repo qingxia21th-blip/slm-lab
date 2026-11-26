@@ -1,0 +1,342 @@
+{
+  "checks_passed": true,
+  "data_and_model_verified": true,
+  "calls_unique": 600,
+  "transition_counts": {
+    "correct -> correct": 90,
+    "invalid -> correct": 2,
+    "invalid -> invalid": 47,
+    "invalid -> wrong": 1,
+    "wrong -> correct": 2,
+    "wrong -> wrong": 58
+  },
+  "documented_example_comparisons": [
+    {
+      "id": "logic/val/18",
+      "documented_original": {
+        "texts": [
+          "答案：A",
+          "答案：C",
+          "答案：C"
+        ],
+        "candidates": [
+          "A",
+          "C",
+          "C"
+        ],
+        "answer": "C"
+      },
+      "reproduced": {
+        "texts": [
+          "答案：A",
+          "答案：C",
+          "答案：C"
+        ],
+        "candidates": [
+          "A",
+          "C",
+          "C"
+        ],
+        "answer": "C"
+      },
+      "answer_and_candidates_match": true,
+      "raw_texts_match": true
+    },
+    {
+      "id": "college_programming/val/11",
+      "documented_original": {
+        "texts": [
+          "D. 可以声明在类中任何地方",
+          "答案是：D. 可以声明在类中任何地方",
+          "答案：D"
+        ],
+        "candidates": [
+          null,
+          null,
+          "D"
+        ],
+        "answer": "D"
+      },
+      "reproduced": {
+        "texts": [
+          "D. 可以声明在类中任何地方",
+          "答案是：D. 可以声明在类中任何地方",
+          "答案：D"
+        ],
+        "candidates": [
+          null,
+          null,
+          "D"
+        ],
+        "answer": "D"
+      },
+      "answer_and_candidates_match": true,
+      "raw_texts_match": true
+    },
+    {
+      "id": "college_programming/val/7",
+      "documented_original": {
+        "texts": [
+          "答案：D",
+          "答案：D",
+          "答案：D"
+        ],
+        "candidates": [
+          "D",
+          "D",
+          "D"
+        ],
+        "answer": "D"
+      },
+      "reproduced": {
+        "texts": [
+          "答案：D",
+          "答案：D",
+          "答案：D"
+        ],
+        "candidates": [
+          "D",
+          "D",
+          "D"
+        ],
+        "answer": "D"
+      },
+      "answer_and_candidates_match": true,
+      "raw_texts_match": true
+    },
+    {
+      "id": "college_chemistry/val/4",
+      "documented_original": {
+        "texts": [
+          "答案是：D",
+          "答案是：D",
+          "答案是：D"
+        ],
+        "candidates": [
+          null,
+          null,
+          null
+        ],
+        "answer": null
+      },
+      "reproduced": {
+        "texts": [
+          "答案是：D",
+          "答案是：D",
+          "答案是：D"
+        ],
+        "candidates": [
+          null,
+          null,
+          null
+        ],
+        "answer": null
+      },
+      "answer_and_candidates_match": true,
+      "raw_texts_match": true
+    }
+  ],
+  "comparison_limit": "Only aggregate report and four documented examples were available; full original D calls/predictions were not available.",
+  "summary": {
+    "count": 200,
+    "correct": 94,
+    "accuracy": 0.47,
+    "format_valid_rate": 0.765,
+    "truncated_question_rate": 0.0,
+    "model_calls": 600,
+    "input_tokens": 82692,
+    "output_tokens": 4767,
+    "output_characters": 5774,
+    "inference_seconds": 283.31076,
+    "queue_seconds": 0.07924199999999999,
+    "client_seconds": 901.948898,
+    "client_timing_missing_calls": 0,
+    "recovered_calls": 0,
+    "recovery_seconds": 0,
+    "per_subject": {
+      "business_administration": {
+        "count": 20,
+        "accuracy": 0.6
+      },
+      "chinese_language_and_literature": {
+        "count": 20,
+        "accuracy": 0.5
+      },
+      "clinical_medicine": {
+        "count": 20,
+        "accuracy": 0.4
+      },
+      "college_chemistry": {
+        "count": 20,
+        "accuracy": 0.25
+      },
+      "college_economics": {
+        "count": 20,
+        "accuracy": 0.45
+      },
+      "college_programming": {
+        "count": 20,
+        "accuracy": 0.5
+      },
+      "computer_architecture": {
+        "count": 20,
+        "accuracy": 0.4
+      },
+      "education_science": {
+        "count": 20,
+        "accuracy": 0.75
+      },
+      "high_school_history": {
+        "count": 20,
+        "accuracy": 0.45
+      },
+      "logic": {
+        "count": 20,
+        "accuracy": 0.4
+      }
+    },
+    "run_id": "D-vote-repro-B-eval-20261125",
+    "method": "vote",
+    "shots": 0,
+    "owner": "repro-B",
+    "stage": "experiment",
+    "dataset": "eval",
+    "expected_count": 200,
+    "complete": true,
+    "single_sample_control": {
+      "count": 200,
+      "correct": 90,
+      "accuracy": 0.45,
+      "format_valid_rate": 0.75,
+      "truncated_question_rate": 0.0,
+      "model_calls": 200,
+      "input_tokens": 27564,
+      "output_tokens": 1460,
+      "output_characters": 1762,
+      "inference_seconds": 87.307061,
+      "queue_seconds": 0.025363,
+      "client_seconds": 293.067989,
+      "client_timing_missing_calls": 0,
+      "recovered_calls": 0,
+      "recovery_seconds": 0,
+      "per_subject": {
+        "business_administration": {
+          "count": 20,
+          "accuracy": 0.6
+        },
+        "chinese_language_and_literature": {
+          "count": 20,
+          "accuracy": 0.5
+        },
+        "clinical_medicine": {
+          "count": 20,
+          "accuracy": 0.4
+        },
+        "college_chemistry": {
+          "count": 20,
+          "accuracy": 0.2
+        },
+        "college_economics": {
+          "count": 20,
+          "accuracy": 0.45
+        },
+        "college_programming": {
+          "count": 20,
+          "accuracy": 0.45
+        },
+        "computer_architecture": {
+          "count": 20,
+          "accuracy": 0.4
+        },
+        "education_science": {
+          "count": 20,
+          "accuracy": 0.75
+        },
+        "high_school_history": {
+          "count": 20,
+          "accuracy": 0.45
+        },
+        "logic": {
+          "count": 20,
+          "accuracy": 0.3
+        }
+      }
+    },
+    "successful_calls_including_partial_questions": 600,
+    "successful_call_cost_including_partial_questions": {
+      "input_tokens": 82692,
+      "output_tokens": 4767,
+      "inference_seconds": 283.31076,
+      "queue_wait_seconds": 0.07924199999999999,
+      "client_elapsed_seconds": 901.948898
+    },
+    "request_error_count": 0,
+    "cost_requires_server_log_review": false,
+    "mean_inference_seconds_per_question": 1.4165538
+  },
+  "smoke_summary": {
+    "count": 5,
+    "correct": 2,
+    "accuracy": 0.4,
+    "format_valid_rate": 0.6,
+    "truncated_question_rate": 0.0,
+    "model_calls": 15,
+    "input_tokens": 2193,
+    "output_tokens": 157,
+    "output_characters": 187,
+    "inference_seconds": 10.92703,
+    "queue_seconds": 0.00198,
+    "client_seconds": 28.481811999999998,
+    "client_timing_missing_calls": 0,
+    "recovered_calls": 0,
+    "recovery_seconds": 0,
+    "per_subject": {
+      "college_programming": {
+        "count": 5,
+        "accuracy": 0.4
+      }
+    },
+    "run_id": "D-vote-repro-B-smoke-20261125",
+    "method": "vote",
+    "shots": 0,
+    "owner": "repro-B",
+    "stage": "experiment",
+    "dataset": "smoke",
+    "expected_count": 5,
+    "complete": true,
+    "single_sample_control": {
+      "count": 5,
+      "correct": 2,
+      "accuracy": 0.4,
+      "format_valid_rate": 0.6,
+      "truncated_question_rate": 0.0,
+      "model_calls": 5,
+      "input_tokens": 731,
+      "output_tokens": 38,
+      "output_characters": 44,
+      "inference_seconds": 3.921406,
+      "queue_seconds": 0.0007390000000000001,
+      "client_seconds": 11.196818,
+      "client_timing_missing_calls": 0,
+      "recovered_calls": 0,
+      "recovery_seconds": 0,
+      "per_subject": {
+        "college_programming": {
+          "count": 5,
+          "accuracy": 0.4
+        }
+      }
+    },
+    "successful_calls_including_partial_questions": 15,
+    "successful_call_cost_including_partial_questions": {
+      "input_tokens": 2193,
+      "output_tokens": 157,
+      "inference_seconds": 10.92703,
+      "queue_wait_seconds": 0.00198,
+      "client_elapsed_seconds": 28.481811999999998
+    },
+    "request_error_count": 0,
+    "cost_requires_server_log_review": false,
+    "mean_inference_seconds_per_question": 2.185406
+  }
+}
