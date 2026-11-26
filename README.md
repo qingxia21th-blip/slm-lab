@@ -2,6 +2,12 @@
 
 四人共用 Qwen2.5-1.5B-Instruct、固定题目、API 和评分程序，研究输入与作答流程能否改善回答。模型权重不变。项目内已有完整方法实现，成员应理解代码、提出自己的假设并记录实际修改，不能将 AI 辅助生成的初始实现表述为本人独立完成。
 
+## 实验报告与附录
+
+- 正式实验：[共同基线](reports/baseline-eval-200/README.md) · [A：Prompt V2](reports/Prompt_V2正式实验报告.md) · [B：少样本](reports/member-b-fewshot/B_少样本实验报告.md) · [C：自检](reports/C-selfcheck/README.md) · [D：采样投票](reports/D-vote/D-个人实验分析.md)。
+- 交叉复现：[A 复现 C](reports/cross-reproduction/member-c/README.md) · [C 复现 B](reports/B-reproduce-by-C/README.md) · [B 复现 D](reports/member-b-reproduce-d/README.md) · [D 复现 A](reports/D复现A-Prompt-V2记录.md)。
+- 开发过程与填写模板：[附录导航](docs/README.md)。
+
 ## 1. 快速开始
 
 组员安装 Python 3.10 或更新版本，克隆或解压整个项目，在项目根目录打开终端。先用[远程健康检查](https://telecharger-archived-hosting-indices.trycloudflare.com/health)确认返回 `"status":"ready"`，再在同一个终端配置地址和密钥、运行联调题。
@@ -123,7 +129,7 @@ git add methods/prompt.py
 git commit -m "Adjust reasoning prompt"
 ```
 
-四人按 `reports/实验记录模板.md` 写假设、控制变量、命令、结果、失败分析及本人贡献；共同完成 0／1／3 示例分析，汇总至少 5 道不同题目的错误案例。记录 AI 辅助及引用来源，确保他人按 README 可复现。原始 results 默认不进 Git，另行归档；确认后的图表和精选案例放 reports 再提交。
+四人按[实验记录模板](docs/templates/实验记录模板.md)写假设、控制变量、命令、结果、失败分析及本人贡献；共同完成 0／1／3 示例分析，汇总至少 5 道不同题目的错误案例。记录 AI 辅助及引用来源，确保他人按 README 可复现。原始 results 默认不进 Git，另行归档；确认后的图表和精选案例放 reports 再提交。开发过程与旧版本设计集中在[附录](docs/README.md)，正式报告和复现记录保留在 `reports/`。
 
 模型、环境、密钥、临时地址和大日志均已排除。Git 仓库只建立在 slm-lab 内；尚未绑定 GitHub，后续选定仓库再设置 remote 和 push。
 

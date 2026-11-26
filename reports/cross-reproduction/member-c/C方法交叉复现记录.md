@@ -5,7 +5,7 @@
 - 复现日期：2026 年 11 月 25 日
 - 被复现的 Git 提交号：`d933b7e7638136ecca6e7a0facbbc5426e59901b`（`origin/member-c`）；C 原始实验的 `run.json` 记录运行时基于 `599e289f7f4e711703a621f8553893b85f4d81ee`，且有未提交修改。
 - 本地代码改动情况：A 在独立的 C worktree 中运行，`run.json` 记录 `git.dirty=false`；未修改 `methods/selfcheck.py` 或公共实验代码。C 原始运行的 `run.py` 源码哈希与 A 复现不同，原始未提交版本未附档，无法独立确认具体改动。
-- 原实验目录：`reports/C-selfcheck/`；本分支参考副本见 [`reference-original/C-selfcheck/`](reference-original/C-selfcheck/)。
+- 原实验目录：[`reports/C-selfcheck/`](../../C-selfcheck/)；与仓库其他报告共用这份原始正式实验归档。
 - 复现运行编号：`A-repro-C-eval-200-20261125`；原始日志见 [`eval-200/A-repro-C-eval-200-20261125/`](eval-200/A-repro-C-eval-200-20261125/)。
 
 - 执行命令（实际运行编号；中断后使用同一目录续跑）：

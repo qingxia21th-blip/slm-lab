@@ -5,7 +5,6 @@ __pycache__/
 .api_key
 data/raw/
 results/*
-!results/.gitkeep
 model/*
 !model/server.py
 !model/server_config.json

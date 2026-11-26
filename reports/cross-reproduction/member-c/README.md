@@ -1,6 +1,6 @@
 # Member C Self-check 交叉复现归档
 
-本目录保存成员 A 对成员 C 的 Self-check（自检修正）方法所做的独立运行记录，以及与 C 原始实验的逐题比较。Smoke 仅用于确认调用、解析和日志流程；正式结果来自固定的 C-Eval 200 题。原始 JSON、JSONL 均按字节复制，`SHA256SUMS.txt` 记录每份归档文件的哈希。本目录的 `.gitattributes` 关闭原始记录的换行转换，使 Git 中的副本也保持相同字节。
+本目录保存成员 A 对成员 C 的 Self-check（自检修正）方法所做的独立运行记录，以及与 C 原始实验的逐题比较。Smoke 仅用于确认调用、解析和日志流程；正式结果来自固定的 C-Eval 200 题。A 的原始 JSON、JSONL 均按字节保存；C 原始正式实验统一引用仓库中的 [C-selfcheck 归档](../../C-selfcheck/)，不再保存重复副本。`SHA256SUMS.txt` 记录本目录 11 份 A 运行文件及共享的 6 份 C 原始文件，共 17 项哈希。本目录的 `.gitattributes` 关闭 A 原始记录的换行转换，使 Git 中的归档也保持相同字节。
 
 ## 来源与配置
 
@@ -26,9 +26,9 @@ python run.py --method selfcheck --dataset eval --owner A --resume results/A-rep
 | --- | --- |
 | `smoke/A-repro-C-smoke-20261125/` | A 的 5 题 Smoke 原始记录，共 5 个文件。 |
 | `eval-200/A-repro-C-eval-200-20261125/` | A 的 200 题复现原始记录，含请求错误历史，共 6 个文件。 |
-| `reference-original/C-selfcheck/` | C 已归档的原始正式实验及说明，共 6 个文件。 |
+| [`../../C-selfcheck/`](../../C-selfcheck/) | 与其他报告共享的 C 原始正式实验及说明，共 6 个文件。 |
 | `figures/` | 从上述逐题记录生成的三张对照图。 |
-| `SHA256SUMS.txt` | 上述 17 份原始文件复制件的 SHA-256。 |
+| `SHA256SUMS.txt` | 本目录 11 份 A 运行文件及共享的 6 份 C 原始文件的 SHA-256，共 17 项。 |
 | `C方法交叉复现记录.md` | 按课程交叉复现模板填写的摘要。 |
 
 `calls.jsonl` 保存每轮模型请求与原始响应；`predictions.jsonl` 保存最终答案、参考答案、评分及调用记录；`error_cases.jsonl` 保存未得分题。A 的正式运行额外保留 `errors.jsonl`，不能把其中一次历史请求错误误算为最终遗漏题目。归档不含密钥、认证请求头或个人 API 地址。

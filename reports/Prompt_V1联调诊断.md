@@ -6,7 +6,7 @@
 - 方法：`prompt`；数据集：`smoke`；模型：Qwen2.5-1.5B-Instruct。
 - 运行时 Git commit：`aadeca6acbeedc7e01618bb21e2896527ac107e8`，工作树标记为 `dirty`。V1 的具体代码为当时工作树中的未提交修改，不能仅凭该 commit 还原。
 - 原始记录：`results/A-prompt-smoke-optioncompare/` 中的 `run.json`、`calls.jsonl`、`predictions.jsonl`、`summary.json`、`error_cases.jsonl`。这些文件不得由 V2 运行覆盖。
-- V1 设计文档原样副本：`reports/Prompt优化实验设计_V1归档.md`。
+- V1 设计文档原样副本：`docs/history/Prompt优化实验设计_V1归档.md`。
 
 V1 任务指令全文：
 

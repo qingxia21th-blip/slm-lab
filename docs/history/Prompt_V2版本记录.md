@@ -44,7 +44,7 @@ V1 在请求中另拼接公共 `FORMAT`。其 `A-prompt-smoke-optioncompare` 联
 
 V2 相比 V1 明确了先识别知识点和关键条件、注意否定／范围／具体条件、以 1—2 句话说明依据，以及答案独占最后一行且后面不添加文字。修订针对 V1 日志中观察到的格式不合规、未稳定比较选项及忽略题干条件等现象；V2 是否改善这些问题仍待验证。
 
-V1 设计原样保存于 `reports/Prompt优化实验设计_V1归档.md`，诊断保存于 `reports/Prompt_V1联调诊断.md`，原始日志留在 `results/A-prompt-smoke-optioncompare/`。V2 后续运行必须使用新 run-id，不覆盖 V1 记录，也不把已查看的 V1 Smoke 五题当作独立效果验证集。
+V1 设计原样保存于 `docs/history/Prompt优化实验设计_V1归档.md`，诊断保存于 `reports/Prompt_V1联调诊断.md`，原始日志留在 `results/A-prompt-smoke-optioncompare/`。V2 后续运行必须使用新 run-id，不覆盖 V1 记录，也不把已查看的 V1 Smoke 五题当作独立效果验证集。
 
 ## 实现纠正记录
 

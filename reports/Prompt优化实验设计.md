@@ -75,7 +75,7 @@ API 地址通过当前 PowerShell 会话的 `CEVAL_API_URL` 设置，不写入�
 
 `A-prompt-smoke-optioncompare` 是 V1 在 `data/smoke.jsonl` 的 5 道编程题上进行的流程联调，不是固定 200 题正式评测。5 题完成、5 次调用成功、0 次截断、0 次请求错误；程序提取 3 个有效答案，准确率为 0/5，输出共 775 Token，模型推理耗时合计 42.253365 秒。两条无效输出在文字中表达了正确选项，但没有独立的末行 `答案：X`；另三条格式有效的答案均错误。部分回答未逐项比较选项，另有分析自相矛盾或忽略题干限定条件的情况。详见 `reports/Prompt_V1联调诊断.md` 及原始运行日志。
 
-V1 的原始设计文档保存为 `reports/Prompt优化实验设计_V1归档.md`。V1 日志保存在 `results/A-prompt-smoke-optioncompare/`，不得覆盖。后续版本使用独立的版本记录和 run-id；V1 已用的五题不作为下一版 Prompt 的独立验证集。正式结论仍需在统一的固定 200 题及共同 Baseline 对照下形成。
+V1 的原始设计文档保存为 `docs/history/Prompt优化实验设计_V1归档.md`。V1 日志保存在 `results/A-prompt-smoke-optioncompare/`，不得覆盖。后续版本使用独立的版本记录和 run-id；V1 已用的五题不作为下一版 Prompt 的独立验证集。正式结论仍需在统一的固定 200 题及共同 Baseline 对照下形成。
 
 ## V2 设计依据与待验证假设
 

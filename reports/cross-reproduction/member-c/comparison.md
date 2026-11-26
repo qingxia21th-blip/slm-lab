@@ -1,6 +1,6 @@
 # C 原始 Self-check 与 A 交叉复现对照
 
-以下比较使用两份归档的 `run.json`、`summary.json`、200 条 `predictions.jsonl` 和 400 条 `calls.jsonl` 重新计算并逐项核对。C 原始实验见 [`reference-original/C-selfcheck/`](reference-original/C-selfcheck/)，A 复现见 [`eval-200/A-repro-C-eval-200-20261125/`](eval-200/A-repro-C-eval-200-20261125/)。准确率以全部 200 题为分母，INVALID 计错；格式有效率以公共解析器能提取 A—D 的题数为分子。
+以下比较使用两份归档的 `run.json`、`summary.json`、200 条 `predictions.jsonl` 和 400 条 `calls.jsonl` 重新计算并逐项核对。C 原始实验见共享的 [`reports/C-selfcheck/`](../../C-selfcheck/) 归档，A 复现见 [`eval-200/A-repro-C-eval-200-20261125/`](eval-200/A-repro-C-eval-200-20261125/)。准确率以全部 200 题为分母，INVALID 计错；格式有效率以公共解析器能提取 A—D 的题数为分子。
 
 ## 总体指标
 
