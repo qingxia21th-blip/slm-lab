@@ -4,22 +4,28 @@
 
 ## 1. 快速开始
 
-组员安装 Python 3.10 或更新版本，克隆或解压整个项目，在项目根目录打开终端。先用[远程健康检查](https://telecharger-archived-hosting-indices.trycloudflare.com/health)确认返回 `"status":"ready"`，再在同一个终端配置地址和密钥、运行联调题。
+组员安装 Python 3.10 或更新版本，克隆或解压整个项目，在项目根目录打开终端。向负责人取得当前接口地址和密钥，在同一终端配置后检查 `/health`，返回 `ready` 后运行联调题。临时隧道重建会更换地址，使用负责人最近验证通过的地址。
 
 **Windows PowerShell**
 
 ```powershell
-$env:CEVAL_API_URL = 'https://telecharger-archived-hosting-indices.trycloudflare.com'
-$env:CEVAL_API_KEY = '负责人私下提供的密钥'
+$env:CEVAL_API_URL = (Read-Host '当前模型接口地址').Trim().TrimEnd('/')
+$secureKey = Read-Host 'API 密钥' -AsSecureString
+$env:CEVAL_API_KEY = ([pscredential]::new('ceval', $secureKey)).GetNetworkCredential().Password
+$health = Invoke-RestMethod "$env:CEVAL_API_URL/health" -TimeoutSec 15 -ErrorAction Stop
+if ($health.status -ne 'ready') { throw '模型服务尚未就绪' }
 python run.py --method baseline --dataset smoke --owner A
 ```
 
 **macOS 终端**
 
 ```bash
-export CEVAL_API_URL='https://telecharger-archived-hosting-indices.trycloudflare.com'
-export CEVAL_API_KEY='负责人私下提供的密钥'
-python3 run.py --method baseline --dataset smoke --owner A
+printf '当前模型接口地址：'
+read -r CEVAL_API_URL
+printf 'API 密钥：'
+read -r CEVAL_API_KEY
+export CEVAL_API_URL CEVAL_API_KEY
+curl -fsS --max-time 15 "${CEVAL_API_URL%/}/health" && python3 run.py --method baseline --dataset smoke --owner A
 ```
 
 运行实验只使用 Python 标准库，不需要安装模型、PyTorch 或其他依赖。实际题目已经存放在 `data/`；仅重建数据时需要 `python -m pip install -r requirements.txt`，然后运行 `python prepare_data.py`。
@@ -69,7 +75,7 @@ python run.py --method fewshot --shots 3 --owner group --stage final --run-id fi
 数据来自 [官方 C-Eval](https://huggingface.co/datasets/ceval/ceval-exam)，版本 `617524a00b307ff6f9933702f724131fe12ca7ce`，按 [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) 使用与再分发，保留来源与许可。原始 Parquet 下载到 `data/raw/`，不提交 Git。
 
 ```text
-run.py 读取题目 → methods 构造消息 → client.py 请求 /generate
+run.py 读取题目 → methods 构造消息 → client.py 请求 /generate/reliable
 → 本机模型输出 → 方法提取答案／自检／投票 → evaluate.py 评分
 → results 下保存逐次调用、逐题结果及汇总
 ```
@@ -123,10 +129,10 @@ git commit -m "Adjust reasoning prompt"
 
 四人按 `reports/实验记录模板.md` 写假设、控制变量、命令、结果、失败分析及本人贡献；共同完成 0／1／3 示例分析，汇总至少 5 道不同题目的错误案例。记录 AI 辅助及引用来源，确保他人按 README 可复现。原始 results 默认不进 Git，另行归档；确认后的图表和精选案例放 reports 再提交。
 
-模型、环境、密钥、临时地址和大日志均已排除。Git 仓库只建立在 slm-lab 内；尚未绑定 GitHub，后续选定仓库再设置 remote 和 push。
+项目使用 GitHub 私有仓库管理，成员在个人分支提交，通过 PR 审阅后合入 `main`。模型权重、运行环境和密钥由 `.gitignore` 排除，正式实验记录按报告目录归档。[项目仓库](https://github.com/qingxia21th-blip/slm-lab)
 
 ## 6. 模型服务
 
 现有部署位于 `model/`，模型权重和运行环境只在负责人电脑上。双击 `model/启动远程接口.cmd` 启动本机模型及远程入口；电脑必须开机、联网、不休眠。停止前确认没有实验请求，相关脚本位于同目录。
 
-Python 实验端与现有 `/generate` 接口兼容，不改变服务 API。从 Git 克隆项目不会自动带上模型权重和环境；详细部署记录见 `model/README.md`。
+项目客户端使用 `/generate/reliable`，服务同时提供 `/generate`。首次部署需要创建 Python 环境、下载固定版本模型并生成接口密钥，具体步骤见[模型部署说明](model/README.md#从零部署模型主机)。

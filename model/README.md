@@ -6,14 +6,109 @@
 
 部署检查通过了认证、两种接口、固定种子重复和两次并发调用。5 道自编简单选择题中有 1 道答错，原始输出全部保留在 `deployment_check.json`；这只是功能试跑，不能作为 C-Eval 成绩或模型整体能力结论。
 
+## 从零部署模型主机
+
+以下步骤适用于本组的 Windows 64 位、AMD Radeon RX 9060 XT 环境。准备 Git、Python 3.12 64 位，以及与 ROCm 7.2.1 配套的 AMD 显卡驱动。驱动安装按 AMD 对应版本说明执行。[AMD Windows 安装说明](https://rocm.docs.amd.com/projects/radeon-ryzen/en/docs-7.2.1/docs/install/installrad/windows/install-pytorch.html)
+
+首次部署需要联网下载依赖和模型。模型权重约 3.09 GB，另需为 Python 环境、下载缓存和运行记录预留磁盘空间。以下命令在 PowerShell 中逐段执行，前一段成功后再继续。
+
+### 创建环境并安装依赖
+
+先取得仓库并进入项目根目录。已有代码时直接进入该目录。
+
+```powershell
+git clone https://github.com/qingxia21th-blip/slm-lab.git
+Set-Location slm-lab
+py -3.12 -m venv model\.venv
+.\model\.venv\Scripts\python.exe -m pip install -r model\requirements.lock.txt
+.\model\.venv\Scripts\python.exe -m pip check
+```
+
+锁定文件包含 PyTorch 2.9.1+rocm7.2.1 的官方 Windows wheel、ROCm 组件和 Transformers 4.57.6。检查实际环境与 GPU 识别结果。
+
+```powershell
+@'
+import torch
+import transformers
+print('PyTorch', torch.__version__)
+print('Transformers', transformers.__version__)
+print('HIP', torch.version.hip)
+assert torch.cuda.is_available(), 'GPU 未就绪，请检查驱动和 ROCm 依赖'
+print('GPU', torch.cuda.get_device_name(0))
+'@ | .\model\.venv\Scripts\python.exe -
+```
+
+### 下载固定模型并创建密钥
+
+本组模型 revision 固定为 `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`。`download_model.py` 从 `model_manifest.json` 读取版本、文件列表和校验值，通过 Hugging Face 的对应 revision 下载。已有文件逐一校验，下载文件通过大小和 SHA-256 校验后写入模型目录。清单中的下载来源字段记录原实验使用的镜像，当前下载脚本使用固定版本的 Hugging Face 地址。[固定版本下载说明](https://huggingface.co/docs/huggingface_hub/en/guides/download)
+
+```powershell
+.\model\.venv\Scripts\python.exe model\download_model.py
+```
+
+出现校验失败时，根据报错检查对应文件及下载缓存，核实后重新下载。校验清单是实验版本依据。
+
+为首次部署生成接口密钥，已有密钥会继续使用。
+
+```powershell
+@'
+from pathlib import Path
+import secrets
+
+key_path = Path('model/.api_key')
+if not key_path.exists():
+    key_path.write_text(secrets.token_urlsafe(32), encoding='utf-8')
+'@ | .\model\.venv\Scripts\python.exe -
+```
+
+### 启动并验证本机服务
+
+`server_config.json` 固定使用 `cuda:0`、BF16 和 8 个 CPU 线程。启动脚本会加载模型、预热并检查服务状态。
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\model\start_server.ps1
+Invoke-RestMethod 'http://127.0.0.1:8000/health' -TimeoutSec 15
+```
+
+返回 `ready` 后，在同一终端配置本机客户端并运行 5 题联调。
+
+```powershell
+$env:CEVAL_API_URL = 'http://127.0.0.1:8000'
+$env:CEVAL_API_KEY = (Get-Content -LiteralPath '.\model\.api_key' -Raw).Trim()
+.\model\.venv\Scripts\python.exe run.py --method baseline --dataset smoke --owner host
+```
+
+联调应完成 5 题和 5 次调用。模型与依赖下载完成后，本机加载和评测支持离线运行。
+
+### 配置组员远程访问
+
+远程入口使用 Cloudflare。首次部署先获取本组使用的 `2026.11.1` 版本发布信息，再运行下载脚本校验可执行文件。
+
+```powershell
+New-Item -ItemType Directory -Force -Path '.\model\.runtime' | Out-Null
+Invoke-WebRequest 'https://api.github.com/repos/cloudflare/cloudflared/releases/tags/2026.11.1' -OutFile '.\model\.runtime\cloudflared-release.json'
+.\model\.venv\Scripts\python.exe model\download_cloudflared.py
+powershell -NoProfile -ExecutionPolicy Bypass -File .\model\start_remote.ps1
+```
+
+启动成功后读取新地址并检查公网入口，再将地址和密钥分别发给组员。
+
+```powershell
+$url = (Get-Content -LiteralPath '.\model\remote_url.txt' -Raw).Trim()
+Invoke-RestMethod "$url/health" -TimeoutSec 15
+$url
+```
+
+后续隧道失效时，先确认本机 `/health` 返回 `ready`，再依次运行 `stop_remote.ps1` 和 `start_remote.ps1`，重新检查公网地址。组员在运行实验的终端更新 `CEVAL_API_URL`。
+
 ## 远程访问方式
 
-组员可在[项目首页的快速开始](../README.md#1-快速开始)查看当前地址和 Windows、macOS 调用命令。主机启动并验证隧道后会把最新地址写到本机 `remote_url.txt`。下文的 `<当前远程域名>` 请替换为该地址的域名。
+组员按[项目首页的快速开始](../README.md#1-快速开始)配置 Windows、macOS 客户端。主机启动并验证隧道后会把最新地址写到本机 `remote_url.txt`，由负责人发给组员。下文的 `<当前远程域名>` 请替换为该地址的域名。
 
 - 远程接口文档：`https://<当前远程域名>/docs`，点击 **Authorize** 后填入 API Key。
 - 远程健康检查：`https://<当前远程域名>/health`，无需密钥，返回 `ready` 表示连通。
-- 实验接口：`POST /generate`，推荐用于课程实验。
-- 项目脚本使用 `POST /generate/reliable` 恢复断线结果。相同调用编号和参数可以取回已记录的回答。调用编号相同但参数有变化时返回 HTTP 409。
+- 项目实验接口为 `POST /generate/reliable`，支持恢复断线结果。相同调用编号和参数可以取回已记录的回答。调用编号相同但参数有变化时返回 HTTP 409。
+- `POST /generate` 提供普通单次生成接口。
 - 兼容聊天接口：`POST /v1/chat/completions`；客户端 base URL 为 `https://<当前远程域名>/v1`。
 - 模型列表：`GET /v1/models`；实际环境信息：`GET /info`。
 - 本机仍可使用 `http://127.0.0.1:8000`。
@@ -30,7 +125,7 @@
 
 `停止远程入口.cmd` 只关闭公网入口，不停止模型；释放模型占用时，再运行 `停止接口.cmd`。重启电脑后需要重新启动服务，未设置开机自启。请保持电脑开机、联网且不休眠。
 
-组员解压 `组员调用包.zip`，客户端自动读取包中的 `api_url.txt`。隧道重建后，负责人发送新的 URL，组员更新该文本文件即可，也可用 `CEVAL_API_URL` 环境变量覆盖。
+组员从 GitHub 获取项目，通过 `CEVAL_API_URL` 和 `CEVAL_API_KEY` 配置客户端。隧道重建后，在运行实验的终端重新设置地址。新开终端后需要再次设置环境变量。
 
 ## 主机启动与停止
 
@@ -40,7 +135,7 @@
 powershell -NoProfile -ExecutionPolicy Bypass -File .\start_server.ps1
 ```
 
-服务在后台运行，加载模型并预热后才能接收请求。无需保持终端窗口打开，但主机必须保持开机、联网且不休眠。未设置开机自动启动，重启电脑后需再次运行启动脚本。
+服务在后台运行，加载模型并预热后才能接收请求。主机应保持开机且不休眠，跨网访问时还需保持联网。重启电脑后需再次运行启动脚本。
 
 停止前确认全组没有运行中的实验：
 
@@ -103,7 +198,7 @@ python client_example.py
 4. 基线、提示、少样本每题调用一次；自检两次；三次投票调用三次。自检、投票保存并累计所有调用的输出和成本，不只保存最终一次。
 5. `server_duration_seconds` 包含本请求的分词、搬运、生成和解码，不含排队、网络、模型加载与预热；`inference_seconds` 是 GPU 同步后的生成耗时。客户端示例另外记录包含网络与排队的总耗时。
 6. 输入与请求输出上限之和最多 8192 token，单次输出最多 1024 token。输入过长会拒绝，不会悄悄截断。输出达到上限会标记截断，仍应保留并评分。
-7. HTTP 429 表示队列满，503 表示等待超时且未开始推理，500 表示推理故障。记录异常并按全组统一规则处理；不要丢题或只重跑答错题。客户端超时后服务端可能已生成，应先检查日志再决定是否重试。
+7. HTTP 429 表示队列满，503 表示等待超时且未开始推理，500 表示推理故障。记录异常并按全组统一规则处理，保留全部题目。项目客户端通过 `/generate/reliable` 以相同请求编号重试，断线后可用原目录 `--resume` 续跑。
 8. 固定 seed 可用于复现，但跨设备或软件版本不承诺逐位相同。切换设备或更新配置后，相关正式对照应统一重跑。
 
 ## 文件与记录
@@ -123,4 +218,4 @@ python client_example.py
 
 来源：[Qwen 官方模型](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct)、[Qwen 官方魔搭镜像](https://modelscope.cn/models/Qwen/Qwen2.5-1.5B-Instruct)、[AMD Windows PyTorch 安装说明](https://rocm.docs.amd.com/projects/radeon-ryzen/en/latest/docs/install/installrad/windows/install-pytorch.html)。
 
-远程实验建议轮流执行并控制单次输出长度。隧道可能先于客户端超时；收到超时不要自动重复提交，应先按 run_id/sample_id/call_id 核查服务端日志。记录服务端推理耗时与客户端总耗时，区分模型成本和网络/排队开销。
+远程实验轮流执行，统一使用实验配置中的输出上限。遇到持续断线时先恢复可用地址，再按原运行编号续跑。记录服务端推理耗时与客户端总耗时，分别分析模型成本和网络、排队开销。
