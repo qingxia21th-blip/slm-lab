@@ -89,7 +89,7 @@ python run.py --method vote --dataset eval --owner repro-A --resume "results/$ru
 1. **确认完整性。** `summary.json` 中的 `dataset` 为 `eval`、`complete` 为 `true`、`count` 为 200、`model_calls` 为 600。检查 `call-1`、`call-2`、`call-3` 每题各一条，种子依次为 `42、43、44`。
 2. **确认评测条件。** `run.json` 中的 `data_sha256` 应为 `7f37e46268f0940c8ba31384e2bdd3f392709c23a6cf0124417c0e93dc199d6b`，`sample_ids` 与共同基线运行信息一致。模型为 `Qwen2.5-1.5B-Instruct`，修订版本为 `989aa7980e4cf806f80c7fef2b1adb7bc71aa306`。核对 BF16、设备和提示模板。采样请求使用 `do_sample=True`、`temperature=0.7`、`top_p=0.9`、`top_k=50`，最大输出 256 token。
 3. **对比结果。** 原 D 实验投票为 **94/200（47.0%）**，格式有效率 **76.5%**。原始首次采样对照 `single_sample_control` 为 **90/200（45.0%）**，共同贪心基线为 **87/200（43.5%）**。收到原实验逐题文件后，按题号对齐，比较 `details.candidates` 和 `answer`。如果发现差异，如实列出题号、候选、最终选项和运行环境差异。
-4. **注明耗时与异常。** 以 `inference_seconds` 比较服务端推理开销，客户端总耗时另列。发生超时、记录恢复或生成接口切换时，说明发生在哪次调用、怎么处理。原 D 组完整指标见单独归档的 `results/D-vote/summary.json`。[共同基线运行信息](../baseline-eval-200/run.json)
+4. **注明耗时与异常。** 以 `inference_seconds` 比较服务端推理开销，客户端总耗时另列。发生超时、记录恢复或生成接口切换时，说明发生在哪次调用、怎么处理。[原 D 组汇总](summary.json) · [共同基线运行信息](../baseline-eval-200/run.json)
 
 ## 5. 交回复现记录
 
@@ -102,4 +102,6 @@ python run.py --method vote --dataset eval --owner repro-A --resume "results/$ru
 | 与原结果的逐题差异及解释 | |
 | 设备、服务端版本、耗时、异常情况 | |
 
-归档自己的 `run.json`、`calls.jsonl`、`predictions.jsonl`、`summary.json`，如有异常同时保留 `errors.jsonl`。原 D 实验记录在 `results/D-vote/`。仓库忽略 `results/` 下的运行文件，组员可随报告共享结果目录，并按仓库下的相对位置摆放。
+归档自己的 `run.json`、`predictions.jsonl`、`summary.json`，如有异常同时保留 `errors.jsonl`。原 D 实验的仓库归档位于本目录，按题号即可逐题对照。[运行配置](run.json) · [结果汇总](summary.json) · [逐题结果](predictions.jsonl) · [异常记录](errors.jsonl)
+
+`predictions.jsonl` 的 200 行中，`calls` 字段完整保存了每题三次采样的请求、原始响应和耗时，与本地 `calls.jsonl` 的 600 条记录逐条一致。两次客户端超时对应的服务端响应已恢复，对应调用中有 `recovery` 字段。[超时恢复说明](D-个人实验分析.md#超时记录与结论范围)
