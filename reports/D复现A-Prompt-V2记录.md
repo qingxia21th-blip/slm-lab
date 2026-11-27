@@ -41,4 +41,4 @@ python3 run.py --method prompt --dataset eval --owner D --run-id D-repro-A-promp
 
 A 的原实验可以在固定的 GitHub 提交中核对。[原实验报告](https://github.com/qingxia21th-blip/slm-lab/blob/eeb068d036035231b50c5d5589ed7b051d6b8ffe/reports/Prompt_V2正式实验报告.md) · [原实验汇总](https://github.com/qingxia21th-blip/slm-lab/blob/eeb068d036035231b50c5d5589ed7b051d6b8ffe/results/A-prompt-eval-200-v2/summary.json)
 
-D 的结果归档在 `slm-lab-repro-a/results/D-repro-A-prompt-v2/`。逐题核对时可向 D 获取 `run.json`（运行信息）、`summary.json`（汇总）、`predictions.jsonl`（逐题得分）和 `calls.jsonl`（模型原始输出）。
+D 的正式结果已归档。逐题记录共 200 行，其中 `calls` 字段包含每题的完整请求、模型原始响应和耗时，可与 A 的原始逐题记录按题号比对。[复现运行信息](D-repro-A-prompt-v2/run.json) · [复现汇总](D-repro-A-prompt-v2/summary.json) · [复现逐题记录](D-repro-A-prompt-v2/predictions.jsonl) · [A 的原始逐题记录](../results/A-prompt-eval-200-v2/predictions.jsonl)
