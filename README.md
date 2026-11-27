@@ -4,9 +4,25 @@
 
 ## 实验报告与附录
 
-- 正式实验：[共同基线](reports/baseline-eval-200/README.md) · [A：Prompt V2](reports/Prompt_V2正式实验报告.md) · [B：少样本](reports/member-b-fewshot/B_少样本实验报告.md) · [C：自检](reports/C-selfcheck/README.md) · [D：采样投票](reports/D-vote/D-个人实验分析.md)。
-- 交叉复现：[A 复现 C](reports/cross-reproduction/member-c/README.md) · [C 复现 B](reports/B-reproduce-by-C/README.md) · [B 复现 D](reports/member-b-reproduce-d/README.md) · [D 复现 A](reports/D复现A-Prompt-V2记录.md)。
+[作业材料导航](reports/README.md)按共同基线、四项改进、交叉复现与小组汇总组织材料。
+
+- 正式实验：[共同基线](reports/baseline-eval-200/README.md) · [A：Prompt V2](reports/member-a-prompt/README.md) · [B：少样本](reports/member-b-fewshot/README.md) · [C：自检](reports/member-c-selfcheck/README.md) · [D：采样投票](reports/member-d-vote/README.md)。
+- 交叉复现：[A 复现 C](reports/reproduction/A-reproduce-C/README.md) · [C 复现 B](reports/reproduction/C-reproduce-B/README.md) · [B 复现 D](reports/reproduction/B-reproduce-D/README.md) · [D 复现 A](reports/reproduction/D-reproduce-A/README.md)。
+- 小组综合分析与汇报：[汇总入口](reports/group/README.md)。
 - 开发过程与填写模板：[附录导航](docs/README.md)。
+
+## 目录说明
+
+| 位置 | 用途 |
+| --- | --- |
+| 根目录运行脚本与配置 | 数据准备、实验入口、API 调用、评分和统一参数 |
+| `data/`、`methods/`、`model/` | 固定数据、方法实现、模型部署 |
+| `tests/`、`tools/` | 测试与离线分析 |
+| `reports/` | 正式实验、交叉复现和小组汇总 |
+| `docs/history/`、`docs/templates/` | 旧方案与联调记录、填写模板 |
+| `results/` | 运行时自动生成的本地结果，默认不提交 |
+
+成员材料使用 `member-字母-方法` 命名；复现目录按“复现人-reproduce-原负责人”命名。正式记录放在各目录的 `runs/<原实验编号>/` 中，原始文件名、实验编号和内容保持原样。共同基线仍位于 `reports/baseline-eval-200/`。
 
 ## 1. 快速开始
 
@@ -44,7 +60,7 @@ curl -fsS --max-time 15 "${CEVAL_API_URL%/}/health" && python3 run.py --method b
 
 正式 200 题共同基线已完成，准确率为 **43.5%（87/200）**。组员可使用[共同基线结果](reports/baseline-eval-200/README.md)进行对照。
 
-D 组采样投票的正式结果和复现步骤见两份文档。[D 组个人实验分析](reports/D-vote/D-个人实验分析.md) · [D 组交叉复现说明](reports/D-vote/README.md)
+D 组采样投票的正式结果和复现步骤见两份文档。[D 组个人实验分析](reports/member-d-vote/D-个人实验分析.md) · [D 组交叉复现说明](reports/member-d-vote/README.md)
 
 先在 smoke 数据上联调，再安排各负责人串行运行正式实验。下面默认使用同一份 200 题，独立 run-id 不能重复：
 
@@ -135,7 +151,7 @@ git add methods/prompt.py
 git commit -m "Adjust reasoning prompt"
 ```
 
-四人按[实验记录模板](docs/templates/实验记录模板.md)写假设、控制变量、命令、结果、失败分析及本人贡献；共同完成 0／1／3 示例分析，汇总至少 5 道不同题目的错误案例。记录 AI 辅助及引用来源，确保他人按 README 可复现。原始 results 默认不进 Git，另行归档；确认后的图表和精选案例放 reports 再提交。开发过程与旧版本设计集中在[附录](docs/README.md)，正式报告和复现记录保留在 `reports/`。
+四人按[实验记录模板](docs/templates/实验记录模板.md)写假设、控制变量、命令、结果、失败分析及本人贡献；共同完成 0／1／3 示例分析，汇总至少 5 道不同题目的错误案例。记录 AI 辅助及引用来源，确保他人按 README 可复现。本地 `results/` 默认不进 Git；正式结果按原实验编号归档到成员或复现目录的 `runs/`，图表放入 `figures/`。开发过程与旧版本设计集中在[附录](docs/README.md)，正式报告和复现记录保留在 `reports/`。
 
 项目使用 GitHub 私有仓库管理，成员在个人分支提交，通过 PR 审阅后合入 `main`。模型权重、运行环境和密钥由 `.gitignore` 排除，正式实验记录按报告目录归档。[项目仓库](https://github.com/qingxia21th-blip/slm-lab)
 

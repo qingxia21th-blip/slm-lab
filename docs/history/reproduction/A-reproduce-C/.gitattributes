@@ -1,0 +1,2 @@
+# Preserve the original smoke records byte-for-byte.
+runs/** -text -eol whitespace=cr-at-eol

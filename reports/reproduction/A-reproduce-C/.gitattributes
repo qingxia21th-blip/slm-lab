@@ -1,0 +1,2 @@
+# Preserve the archived source logs byte-for-byte for SHA256SUMS.txt.
+runs/** -text -eol whitespace=cr-at-eol

@@ -9,7 +9,7 @@
 | [实验报告](B_少样本实验报告.md) | 假设、实现、控制变量、结果、分科指标、成本及局限 |
 | [代表性案例](B_代表性案例.md) | 六道不同题目的原始输出与变化分析 |
 | [实验前计划](experiment_plan.md) | 运行前固定的假设与评估设置 |
-| [结果图](B_results.png) | 准确率与格式有效率对比 |
+| [结果图](figures/B_results.png) | 准确率与格式有效率对比 |
 | [analysis.json](analysis.json) | 汇总指标和逐题状态转移计数 |
 | [paired_results.jsonl](paired_results.jsonl) | 200 题的 0/1/3-shot 答案对齐 |
 | [runs](runs/) | 两套正式实验的完整追溯记录 |
@@ -128,4 +128,4 @@ python run.py --method fewshot --shots 1 --dataset eval --owner $reproOwner --re
 
 ## B 复现其他成员实验
 
-B → D 的独立运行记录见 [三次采样投票复现报告](../member-b-reproduce-d/README.md)，含 200 题、600 次正式采样及联调归档。对照范围见该报告；另一位成员复现 B 的记录仍在上表登记。
+B → D 的独立运行记录见 [三次采样投票复现报告](../reproduction/B-reproduce-D/README.md)，含 200 题、600 次正式采样及联调归档。对照范围见该报告；C 对 B 的正式复现见 [C 复现 B](../reproduction/C-reproduce-B/README.md)。上表供后续复现者填写。
