@@ -49,7 +49,7 @@
 
 ## 后续独立运行
 
-如需另外生成标记为 `final` 的运行，先按[项目首页](../../README.md#1-快速开始)在同一终端配置接口与密钥，再于项目根目录执行。将示例编号中的 `YYYYMMDD-HHMMSS` 替换为本次唯一编号。
+如需另外生成标记为 `final` 的运行，先按[项目首页](../../README.md#复现方法)在同一终端配置接口与密钥，再于项目根目录执行。将示例编号中的 `YYYYMMDD-HHMMSS` 替换为本次唯一编号。
 
 ```bash
 python run.py --method fewshot --shots 1 --dataset eval --owner group --stage final --run-id final-fewshot1-YYYYMMDD-HHMMSS

@@ -82,7 +82,7 @@ python3 run.py --method vote --dataset eval --owner repro-A --resume "results/$r
 python run.py --method vote --dataset eval --owner repro-A --resume "results/$runId"
 ```
 
-如果重新打开过终端，先配置地址和密钥，再把 `--resume` 的路径改为原结果目录的实际名称。保留同一方法、数据集和采样设置。[项目续跑说明](../../README.md#4-结果失败与续跑)
+如果重新打开过终端，先配置地址和密钥，再把 `--resume` 的路径改为原结果目录的实际名称。保留同一方法、数据集和采样设置。[项目续跑说明](../../README.md#结果保存与续跑)
 
 ## 4. 验收和逐题核对
 
