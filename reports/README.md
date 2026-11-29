@@ -17,11 +17,11 @@
 
 | 负责人 | 方法 | 报告入口 | 正式记录 |
 | --- | --- | --- | --- |
-| 全组 | 共同基线 | [基线说明](baseline-eval-200/README.md) | [基线归档](baseline-eval-200/) |
-| A | 提示改进 | [A 的实验材料](member-a-prompt/README.md) | [A 的运行记录](member-a-prompt/runs/) |
-| B | 少样本示例 | [B 的实验材料](member-b-fewshot/README.md) | [B 的运行记录](member-b-fewshot/runs/) |
-| C | 自检修正 | [C 的实验材料](member-c-selfcheck/README.md) | [C 的运行记录](member-c-selfcheck/runs/) |
-| D | 采样投票 | [D 的实验材料](member-d-vote/README.md) | [D 的运行记录](member-d-vote/runs/) |
+| 李青霞（实现），全组共用 | 共同基线 | [基线说明](baseline-eval-200/README.md) | [基线归档](baseline-eval-200/) |
+| 郭凌峰 | 提示改进 | [郭凌峰的实验材料](member-a-prompt/README.md) | [郭凌峰的运行记录](member-a-prompt/runs/) |
+| 林欣怡 | 少样本示例 | [林欣怡的实验材料](member-b-fewshot/README.md) | [林欣怡的运行记录](member-b-fewshot/runs/) |
+| 李青霞 | 自检修正 | [李青霞的实验材料](member-c-selfcheck/README.md) | [李青霞的运行记录](member-c-selfcheck/runs/) |
+| 梁译匀 | 采样投票 | [梁译匀的实验材料](member-d-vote/README.md) | [梁译匀的运行记录](member-d-vote/runs/) |
 
 ## 交叉复现
 
@@ -29,9 +29,9 @@
 
 | 复现人 | 复现方法 | 记录入口 |
 | --- | --- | --- |
-| A | C 的自检修正 | [A 复现 C](reproduction/A-reproduce-C/README.md) |
-| B | D 的采样投票 | [B 复现 D](reproduction/B-reproduce-D/README.md) |
-| C | B 的少样本示例 | [C 复现 B](reproduction/C-reproduce-B/README.md) |
-| D | A 的提示改进 | [D 复现 A](reproduction/D-reproduce-A/README.md) |
+| 郭凌峰 | 李青霞的自检修正 | [郭凌峰复现李青霞](reproduction/A-reproduce-C/README.md) |
+| 林欣怡 | 梁译匀的采样投票 | [林欣怡复现梁译匀](reproduction/B-reproduce-D/README.md) |
+| 李青霞 | 林欣怡的少样本示例 | [李青霞复现林欣怡](reproduction/C-reproduce-B/README.md) |
+| 梁译匀 | 郭凌峰的提示改进 | [梁译匀复现郭凌峰](reproduction/D-reproduce-A/README.md) |
 
 实验编号、原始请求与响应、评分结果和运行时的 commit 保存在各次归档中。新增运行仍由程序写入项目根目录的 `results/`。旧方案、版本调整和联调记录见[文档附录](../docs/README.md)。

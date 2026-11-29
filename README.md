@@ -8,7 +8,7 @@
 
 ## 实验设计
 
-四项改进分别与共同基线比较，没有叠加。全组共用模型、固定题目、推理接口和评分程序，研究变量是输入内容与作答流程。
+共同基线方法 [baseline.py](methods/baseline.py) 由李青霞编写。四项改进分别与共同基线比较，没有叠加。全组共用模型、固定题目、推理接口和评分程序，研究变量是输入内容与作答流程。
 
 | 项目 | 统一设置 |
 | --- | --- |
@@ -27,12 +27,12 @@
 
 | 方向与负责人 | 假设及改动 | 基线对照 |
 | --- | --- | --- |
-| [A 提示改进 · 郭凌峰](reports/member-a-prompt/README.md) | 明确知识点、关键条件和选项辨析，要求简短分析后作答，预期减少误读与格式错误。 | 每题一次调用，只改提示，与共同基线比较。 |
-| [B 少样本 · 林欣怡](reports/member-b-fewshot/README.md) | 加入固定顺序的同学科问答示例，预期通过示范改善作答。 | 对照 0／1／3 个示例，其他生成设置一致。 |
-| [C 自检 · 李青霞](reports/member-c-selfcheck/README.md) | 基线初答后追加一次复核，预期纠正错误；复核格式无效时保留有效初答。 | 每题两次调用，与自己的首轮及共同基线比较，统计纠错和退步。 |
-| [D 采样投票 · 梁译匀](reports/member-d-vote/README.md) | 每题采样三次，对有效选项投票，预期减少单次回答的偶然错误。 | 主要与首个采样候选比较，另列共同贪心基线。 |
+| [提示改进 · 郭凌峰](reports/member-a-prompt/README.md) | 明确知识点、关键条件和选项辨析，要求简短分析后作答，预期减少误读与格式错误。 | 每题一次调用，只改提示，与共同基线比较。 |
+| [少样本 · 林欣怡](reports/member-b-fewshot/README.md) | 加入固定顺序的同学科问答示例，预期通过示范改善作答。 | 对照 0／1／3 个示例，其他生成设置一致。 |
+| [自检 · 李青霞](reports/member-c-selfcheck/README.md) | 基线初答后追加一次复核，预期纠正错误；复核格式无效时保留有效初答。 | 每题两次调用，与自己的首轮及共同基线比较，统计纠错和退步。 |
+| [采样投票 · 梁译匀](reports/member-d-vote/README.md) | 每题采样三次，对有效选项投票，预期减少单次回答的偶然错误。 | 主要与首个采样候选比较，另列共同贪心基线。 |
 
-D 使用 temperature=0.7、top_p=0.9、top_k=50，三次种子为 42／43／44；平票取最先出现的并列候选，全部无效则判无效。三次候选是同一投票策略的组成部分，不作为三轮独立重复实验。
+采样投票使用 temperature=0.7、top_p=0.9、top_k=50，三次种子为 42／43／44；平票取最先出现的并列候选，全部无效则判无效。三次候选是同一投票策略的组成部分，不作为三轮独立重复实验。
 
 ## 主要结果
 
@@ -41,11 +41,11 @@ D 使用 temperature=0.7、top_p=0.9、top_k=50，三次种子为 42／43／44�
 | 配置 | 答对题数 | 准确率 | 格式有效率 | 模型调用次数 | 推理总耗时（秒） |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | 共同基线 | 87 | 43.5% | 71.5% | 200 | 116.916 |
-| A 提示 V2 | 108 | 54.0% | 99.0% | 200 | 679.737 |
-| **B 1-shot（最终方案）** | **117** | **58.5%** | **99.5%** | **200** | **63.380** |
-| B 3-shot | 115 | 57.5% | 100.0% | 200 | 52.151 |
-| C 自检 | 107 | 53.5% | 90.5% | 400 | 494.240 |
-| D 三次投票 | 94 | 47.0% | 76.5% | 600 | 314.973 |
+| 提示 V2 | 108 | 54.0% | 99.0% | 200 | 679.737 |
+| **1-shot（最终方案）** | **117** | **58.5%** | **99.5%** | **200** | **63.380** |
+| 3-shot | 115 | 57.5% | 100.0% | 200 | 52.151 |
+| 自检 | 107 | 53.5% | 90.5% | 400 | 494.240 |
+| 三次投票 | 94 | 47.0% | 76.5% | 600 | 314.973 |
 
 各次运行的日期和部分服务端版本不同，耗时用于描述已有记录，不视为严格控制条件下的速度排名。客户端等待包含网络与排队，另行统计。完整分科结果、token 成本及代表案例见[综合报告](reports/group/report.md)，原始数据入口见[实验材料导航](reports/README.md)。
 
@@ -57,7 +57,7 @@ D 使用 temperature=0.7、top_p=0.9、top_k=50，三次种子为 42／43／44�
 
 **增加推理次数有收益，也有代价。** 自检有 25 题改对、5 题改错，调用数翻倍。投票相对首个采样候选从 45.0% 提升至 47.0%，多答对 4 题，增加 400 次调用。模型可能在自检时推翻正确答案，也可能在多次采样中重复同一错误。
 
-**最终选择 1-shot，以本子集准确率优先。** 其输入少于 3-shot，但 3-shot 的格式有效率和记录的推理耗时更好；两题差距不足以说明普遍或显著优势。最终评估采用 B 的正式记录与 C 的独立复现，原运行仍标记为 `experiment`，本次汇总未新增最终评测运行。[最终方案与评估依据](reports/group/final-evaluation.md)
+**最终选择 1-shot，以本子集准确率优先。** 其输入少于 3-shot，但 3-shot 的格式有效率和记录的推理耗时更好；两题差距不足以说明普遍或显著优势。最终评估采用林欣怡的正式记录与李青霞的独立复现，原运行仍标记为 `experiment`，本次汇总未新增最终评测运行。[最终方案与评估依据](reports/group/final-evaluation.md)
 
 部分提示和规则经过同一子集上的探索调整，最终方案也据此选择。结论限于本组固定子集：未设置独立测试集或多 seed 重复实验，不能当作完整 C-Eval 成绩或泛化能力结论。后续可在新题目上验证 1-shot，并对照“只示范格式”与“提供同学科示例”，进一步区分增益来源。
 
@@ -78,8 +78,8 @@ data/ 固定题目
 | 材料 | 内容与入口 |
 | --- | --- |
 | 小组结论 | [综合报告](reports/group/report.md)、[最终方案评估](reports/group/final-evaluation.md)、[贡献表](reports/group/contributions.md) |
-| 基线与个人实验 | [共同基线](reports/baseline-eval-200/README.md)；[A](reports/member-a-prompt/README.md)、[B](reports/member-b-fewshot/README.md)、[C](reports/member-c-selfcheck/README.md)、[D](reports/member-d-vote/README.md) 的假设、实现、结果与失败案例 |
-| 交叉复现 | [A 复现 C](reports/reproduction/A-reproduce-C/README.md)、[B 复现 D](reports/reproduction/B-reproduce-D/README.md)、[C 复现 B](reports/reproduction/C-reproduce-B/README.md)、[D 复现 A](reports/reproduction/D-reproduce-A/README.md) |
+| 基线与个人实验 | [共同基线](reports/baseline-eval-200/README.md)；[郭凌峰](reports/member-a-prompt/README.md)、[林欣怡](reports/member-b-fewshot/README.md)、[李青霞](reports/member-c-selfcheck/README.md)、[梁译匀](reports/member-d-vote/README.md) 的假设、实现、结果与失败案例 |
+| 交叉复现 | [郭凌峰复现李青霞](reports/reproduction/A-reproduce-C/README.md)、[林欣怡复现梁译匀](reports/reproduction/B-reproduce-D/README.md)、[李青霞复现林欣怡](reports/reproduction/C-reproduce-B/README.md)、[梁译匀复现郭凌峰](reports/reproduction/D-reproduce-A/README.md) |
 | 数据与实现 | [data/](data/)、[methods/](methods/)、[统一配置](config.json)、[模型部署](model/README.md)、[tests/](tests/)、[离线分析工具](tools/) |
 | 过程附录 | [docs/](docs/README.md) 保存历史方案、联调记录及实验模板 |
 
